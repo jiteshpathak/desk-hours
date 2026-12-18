@@ -3,13 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Plan your work-from-office days: turn the month, public holidays and planned leave into required office days, home days and longer-break ideas." />
+  <meta name="description" content="Plan your work-from-office days: set your company's attendance policy, month, holidays and leave to see required office days, home days and longer-break ideas." />
   <meta name="theme-color" id="themeColor" content="#f5f8f6" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="WFO Calculator" />
-  <meta property="og:description" content="Plan your work-from-office days: required office days, home days and longer-break ideas from your month, holidays and leave." />
+  <meta property="og:description" content="Plan your work-from-office days: required office days, home days and longer-break ideas from your company policy, month, holidays and leave." />
   <meta property="og:url" content="https://jiteshpathak.github.io/wfo-calculator/" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:site_name" content="WFO Calculator" />
+  <meta property="og:image" content="https://jiteshpathak.github.io/wfo-calculator/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="WFO Calculator preview: a September summary card showing 12 required office days, 7 done and 5 still to attend." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WFO Calculator" />
+  <meta name="twitter:description" content="Plan your work-from-office days: required office days, home days and longer-break ideas from your company policy, month, holidays and leave." />
+  <meta name="twitter:image" content="https://jiteshpathak.github.io/wfo-calculator/og-image.png" />
+  <meta name="twitter:image:alt" content="WFO Calculator preview: a September summary card showing 12 required office days, 7 done and 5 still to attend." />
   <title>WFO Calculator</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23146b5d'/%3E%3Crect x='6' y='6' width='20' height='19' rx='4' fill='white'/%3E%3Crect x='8' y='9' width='16' height='8' rx='2' fill='%23146b5d'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='white'/%3E%3Ccircle cx='20' cy='12' r='1.5' fill='white'/%3E%3Cpath d='M9.5 16c.2-1.6 1.1-2.2 2.5-2.2s2.3.6 2.5 2.2m3 0c.2-1.6 1.1-2.2 2.5-2.2s2.3.6 2.5 2.2' fill='white'/%3E%3Ccircle cx='10' cy='21' r='1' fill='%23146b5d'/%3E%3Ccircle cx='22' cy='21' r='1' fill='%23146b5d'/%3E%3Cpath d='M10 25v1m12-1v1' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
   <style>
@@ -75,6 +85,7 @@
       border-radius: 9px;
     }
     .portal-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
+    .work-portals { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
     a { color: var(--focus); font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
     .portal-link { display: inline-flex; align-items: center; min-height: 44px; }
     main { max-width: 1200px; margin: auto; padding: 50px 28px 72px; }
@@ -126,6 +137,43 @@
     .date-list-empty { margin: 10px 0 0; }
     .month-nav { flex: 0 0 44px; padding: 0; font-size: 20px; line-height: 1; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .policy-details { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 18px; }
+    .policy-details > div { flex: 1 1 180px; min-width: 0; }
+    .policy-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 5px 0 0; }
+    .policy-links a, .policy-links .link-button {
+      display: inline-flex; align-items: center; min-height: 28px; padding: 0 2px;
+    }
+    .link-button {
+      min-height: 28px; padding: 0 2px; border: 0; background: none; color: var(--focus);
+      font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+      text-decoration-thickness: 1px; cursor: pointer;
+    }
+    .link-button:hover { filter: none; text-decoration-thickness: 2px; }
+    .link-button:active { transform: none; }
+    .sources-dialog {
+      width: min(560px, calc(100vw - 32px));
+      max-height: min(80vh, 720px);
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text);
+      overflow: auto;
+      box-shadow: 0 18px 50px rgba(8, 24, 18, .24);
+    }
+    .sources-dialog::backdrop { background: rgba(8, 24, 18, .5); }
+    .sources-dialog-inner { padding: 20px 22px 24px; }
+    .sources-dialog-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .sources-dialog h2 { font-size: 17px; }
+    .dialog-close {
+      flex: 0 0 44px; width: 44px; min-width: 44px; padding: 0;
+      display: grid; place-items: center;
+      border: 1px solid var(--field-border); background: transparent; color: var(--text);
+    }
+    .dialog-close svg { width: 18px; height: 18px; }
+    .sources-dialog .field-note { margin: 8px 0 0; font-size: 13px; }
+    .policy-source-list { margin: 14px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+    .policy-source-list li { margin: 6px 0; }
     label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 13px; }
     .field-note { font-size: 12px; margin: 5px 0 0; color: var(--muted); }
     input, select {
@@ -172,6 +220,11 @@
     .error:empty, .status:empty { display: none; }
     .result { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 22px; }
     .result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 14px; }
+    .pace { margin-top: 16px; padding: 14px 15px; border-radius: 10px; background: var(--soft); }
+    .pace-figures { display: flex; flex-wrap: wrap; gap: 8px 30px; }
+    .pace-value { margin-top: 2px; font-size: 22px; font-weight: 650; }
+    .pace-accent { color: var(--accent); }
+    .pace-note { margin: 8px 0 0; font-size: 12px; }
     .metric-title { font-size: 13px; color: var(--muted); }
     .metric-value { margin-top: 4px; font-size: 23px; font-weight: 650; }
     .small, .status { font-size: 13px; color: var(--muted); }
@@ -186,6 +239,7 @@
     .coffee-link:hover { border-color: var(--focus); background: var(--soft); }
     .coffee-link svg { width: 18px; height: 18px; color: var(--accent); }
     .visit-count { flex-basis: 100%; margin: 0; font-size: 12px; color: var(--muted); }
+    .disclaimer { flex-basis: 100%; margin: 0; font-size: 12px; color: var(--muted); }
     details { margin-top: 18px; font-size: 13px; color: var(--muted); }
     summary { cursor: pointer; font-weight: 600; min-height: 44px; display: list-item; padding-top: 10px; }
     .info-heading { display: flex; align-items: center; min-height: 44px; }
@@ -315,8 +369,10 @@
     <div class="top-inner">
       <div class="brand"><img class="brand-mark" alt="" width="30" height="30" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23146b5d'/%3E%3Crect x='6' y='6' width='20' height='19' rx='4' fill='white'/%3E%3Crect x='8' y='9' width='16' height='8' rx='2' fill='%23146b5d'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='white'/%3E%3Ccircle cx='20' cy='12' r='1.5' fill='white'/%3E%3Cpath d='M9.5 16c.2-1.6 1.1-2.2 2.5-2.2s2.3.6 2.5 2.2m3 0c.2-1.6 1.1-2.2 2.5-2.2s2.3.6 2.5 2.2' fill='white'/%3E%3Ccircle cx='10' cy='21' r='1' fill='%23146b5d'/%3E%3Ccircle cx='22' cy='21' r='1' fill='%23146b5d'/%3E%3Cpath d='M10 25v1m12-1v1' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" /> WFO Calculator</div>
       <nav class="portal-links" aria-label="Work portals">
-        <a class="portal-link" href="https://app.powerbi.com/groups/me/apps/6f4ae522-2fd8-45ca-a804-2ed5d4a8e8af/reports/4d40403e-5420-4706-a0e2-4b5506bba222/f84c245977c212868c69?experience=power-bi" target="_blank" rel="noopener noreferrer">Open TIO portal <span class="sr-only">(opens in new tab)</span></a>
-        <a class="portal-link" href="https://eu3.replicon.com/Capgemini/saml2/sp-sso/post?global=1" target="_blank" rel="noopener noreferrer">Open Replicon <span class="sr-only">(opens in new tab)</span></a>
+        <div id="workPortals" class="work-portals" hidden>
+          <a class="portal-link" href="https://app.powerbi.com/groups/me/apps/6f4ae522-2fd8-45ca-a804-2ed5d4a8e8af/reports/4d40403e-5420-4706-a0e2-4b5506bba222/f84c245977c212868c69?experience=power-bi" target="_blank" rel="noopener noreferrer">Open TIO portal <span class="sr-only">(opens in new tab)</span></a>
+          <a class="portal-link" href="https://eu3.replicon.com/Capgemini/saml2/sp-sso/post?global=1" target="_blank" rel="noopener noreferrer">Open Replicon <span class="sr-only">(opens in new tab)</span></a>
+        </div>
         <button id="themeToggle" class="secondary theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
           <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
@@ -341,7 +397,7 @@
           <div class="section-head">
             <div>
               <h2 id="attendanceHeading">Your attendance</h2>
-              <p>Update your days for the month.</p>
+              <p>Update your days and choose your company's policy.</p>
             </div>
             <div class="month-field">
               <label for="monthYear">Month / Year</label>
@@ -393,12 +449,50 @@
               <input id="btoExemptions" name="btoExemptions" type="number" step="0.5" min="0" value="0" required />
               <p class="info-text" id="btoHelp" hidden>BTO exemptions are subtracted from working days when calculating your office requirement.</p>
             </div>
-            <div>
-              <div class="info-heading"><label for="attendanceRate">Attendance rate</label></div>
-              <select id="attendanceRate" name="attendanceRate" required>
-                <option value="60">60%</option>
-                <option value="80">80%</option>
+            <div class="policy-cell">
+              <label for="policyPreset">Company policy</label>
+              <select id="policyPreset" name="policyPreset" required aria-describedby="policyNote">
+                <optgroup label="Popular company examples (reported)">
+                  <option value="capgemini">Capgemini &mdash; 3 days/week, 12 days/month</option>
+                  <option value="tcs">TCS &mdash; 5 days/week</option>
+                  <option value="wipro">Wipro &mdash; 3 days/week</option>
+                  <option value="infosys">Infosys &mdash; 10 days/month</option>
+                  <option value="hcltech">HCLTech &mdash; 3 days/week, 12 days/month</option>
+                  <option value="tech-mahindra">Tech Mahindra &mdash; 3 days/week</option>
+                  <option value="cognizant">Cognizant &mdash; 3 days/week (average)</option>
+                </optgroup>
+                <optgroup label="Policy types">
+                  <option value="60-12" selected>60% &mdash; 12-day monthly cap</option>
+                  <option value="80-16">80% &mdash; 16-day monthly cap</option>
+                  <option value="2-week">2 days in office a week</option>
+                  <option value="3-week">3 days in office a week</option>
+                  <option value="4-week">4 days in office a week</option>
+                  <option value="5-week">5 days in office a week</option>
+                  <option value="fixed">Fixed days each month</option>
+                  <option value="custom">Custom percentage and cap</option>
+                </optgroup>
               </select>
+              <p class="field-note" id="policyNote"></p>
+              <p class="field-note policy-links">Not listed? <a href="https://github.com/jiteshpathak/wfo-calculator/issues/new?template=policy-request.yml&amp;title=Add%20a%20company%20policy" target="_blank" rel="noopener noreferrer">Request a company policy<span class="sr-only"> (opens in a new tab)</span></a></p>
+              <p class="field-note policy-links"><button id="policySourcesToggle" class="link-button" type="button" aria-haspopup="dialog">Where these examples come from</button></p>
+            </div>
+            <div id="customPolicy" class="policy-details" hidden>
+              <div>
+                <label for="customRate">Required attendance (%)</label>
+                <input id="customRate" name="customRate" type="number" min="0" max="100" step="1" value="60" required disabled />
+              </div>
+              <div>
+                <label for="customCap">Monthly cap (optional)</label>
+                <input id="customCap" name="customCap" type="number" min="0" step="1" placeholder="No cap" disabled />
+                <p class="field-note">Leave blank for no cap.</p>
+              </div>
+            </div>
+            <div id="fixedPolicy" class="policy-details" hidden>
+              <div>
+                <label for="fixedOfficeDays">Office days required each month</label>
+                <input id="fixedOfficeDays" name="fixedOfficeDays" type="number" min="0" step="0.5" value="10" required disabled />
+                <p class="field-note">Limited to your effective working days.</p>
+              </div>
             </div>
           </div>
         </form>
@@ -417,9 +511,22 @@
             <div class="metric"><div class="info-heading"><div class="metric-title">Required office days</div></div><div class="metric-value" id="officeDays"></div></div>
             <div class="metric"><div class="info-heading"><div class="metric-title">Still to attend</div></div><div class="metric-value" id="pendingOfficeDays"></div></div>
           </div>
+          <div class="pace" id="paceBlock" hidden>
+            <div class="pace-figures">
+              <div>
+                <div class="metric-title">Working days left</div>
+                <div class="pace-value" id="daysLeftValue"></div>
+              </div>
+              <div>
+                <div class="metric-title">Office days per week left</div>
+                <div class="pace-value pace-accent" id="paceValue"></div>
+              </div>
+            </div>
+            <p class="pace-note" id="paceNote"></p>
+          </div>
           <details>
             <summary>How this is calculated</summary>
-            <p>Requirements are rounded to the nearest whole day. The cap is 12 days at 60% and 16 days at 80%.</p>
+            <p>Requirements are rounded to the nearest whole day. Your company policy sets the percentage and any monthly cap. Office days per week left spreads the remaining requirement across the working weeks left in the month, counting workdays from today with your usual workweek. Individual holiday and leave entries aren't mapped to dates.</p>
             <div class="details-grid">
               <div><div class="metric-title">Raw required office days</div><div id="rawOfficeDays"></div></div>
               <div><div class="metric-title">Raw pending office days</div><div id="rawPendingOfficeDays"></div></div>
@@ -523,7 +630,32 @@
       <span class="sr-only"> (opens in a new tab)</span>
     </a>
     <p id="visitCount" class="visit-count" hidden></p>
+    <p class="disclaimer">Unofficial tool. Not affiliated with any company listed.</p>
   </footer>
+
+  <dialog id="policySourcesDialog" class="sources-dialog" aria-labelledby="policySourcesTitle">
+    <div class="sources-dialog-inner">
+      <div class="sources-dialog-head">
+        <h2 id="policySourcesTitle">Where the company examples come from</h2>
+        <button id="policySourcesClose" class="dialog-close" type="button" aria-label="Close sources">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <p class="field-note">Publicly reported examples, not official statements or endorsements. This site is not affiliated with any company listed. Policies change and can vary by role, location and team. Check your HR policy. Last checked December 2026.</p>
+      <ul class="policy-source-list">
+        <li><strong>Capgemini</strong> &mdash; employee reports of 3 days/week or 12 days/month; <a href="https://www.glassdoor.co.in/Community/tech-india/what-is-the-bench-policy-at-capgemini-are-people-layed-off-from-bench-after-certain-duration" target="_blank" rel="noopener noreferrer">Glassdoor discussion<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+        <li><strong>TCS</strong> &mdash; five days a week; <a href="https://www.timesnownews.com/business-economy/companies/no-office-no-appraisal-tcs-links-pay-reviews-to-5-day-work-from-office-rule-article-153420420" target="_blank" rel="noopener noreferrer">Times Now, January 2026<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+        <li><strong>Wipro</strong> &mdash; three days a week; <a href="https://www.business-standard.com/companies/news/wipro-s-hybrid-policy-employees-to-work-from-office-three-days-a-week-124101500570_1.html" target="_blank" rel="noopener noreferrer">Business Standard, October 2024<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+        <li><strong>Infosys</strong> &mdash; at least 10 days a month for most employees; <a href="https://www.outlookbusiness.com/ampstories/corporate/infosys-calls-employees-to-office-10-days-work-from-office-policy-mandatoryreadhere" target="_blank" rel="noopener noreferrer">Outlook Business, 2025<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+        <li><strong>HCLTech</strong> &mdash; three days a week and 12 days a month for middle and senior staff; <a href="https://www.livemint.com/companies/news/hcl-tech-to-link-new-leave-policy-with-employees-office-attendance-report-11721387512760.html" target="_blank" rel="noopener noreferrer">Mint, 2024<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+        <li><strong>Tech Mahindra</strong> &mdash; three days a week; <a href="https://www.livemint.com/companies/tech-mahindra-joins-it-peers-initiates-return-to-office-plan-11709223134629.html" target="_blank" rel="noopener noreferrer">Mint, 2024<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+        <li><strong>Cognizant</strong> &mdash; an average of three days a week; <a href="https://content.techgig.com/technology/cognizant-mandates-indian-employees-to-wfo-three-days-a-week/articleshow/108081011.cms" target="_blank" rel="noopener noreferrer">TechGig, 2024<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+      </ul>
+      <p class="field-note"><a href="https://github.com/jiteshpathak/wfo-calculator/issues/new?template=policy-request.yml&amp;title=Suggest%20a%20correction%20to%20a%20company%20policy" target="_blank" rel="noopener noreferrer">Spotted an error? Suggest a correction<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+    </div>
+  </dialog>
 
   <script>
     for (const id of ["btoHelp", "effectiveHelp"]) {
@@ -534,6 +666,13 @@
         toggle.setAttribute("aria-expanded", String(!help.hidden));
       });
     }
+
+    const sourcesDialog = document.getElementById("policySourcesDialog");
+    document.getElementById("policySourcesToggle").addEventListener("click", () => sourcesDialog.showModal());
+    document.getElementById("policySourcesClose").addEventListener("click", () => sourcesDialog.close());
+    sourcesDialog.addEventListener("click", event => {
+      if (event.target === sourcesDialog) sourcesDialog.close();
+    });
 
     function countScheduledDays(year, month1to12, workingDays) {
       let count = 0;
@@ -550,6 +689,127 @@
 
     function selectedWorkdays() {
       return Array.from(document.querySelectorAll('input[name="workday"]:checked'), input => Number(input.value));
+    }
+
+    const policyPresets = {
+      "60-12": { rate: 0.6, cap: 12 },
+      "80-16": { rate: 0.8, cap: 16 },
+      "2-week": { daysPerWeek: 2 },
+      "3-week": { daysPerWeek: 3 },
+      "4-week": { daysPerWeek: 4 },
+      "5-week": { daysPerWeek: 5 }
+    };
+
+    const companyPresets = {
+      capgemini: {
+        base: "60-12",
+        note: "Publicly reported as 3 days a week or 12 days a month. Modelled as 60% with a 12-day cap."
+      },
+      tcs: {
+        base: "5-week",
+        note: "Publicly reported as five days a week. Modelled as 100% attendance."
+      },
+      wipro: {
+        base: "3-week",
+        note: "Publicly reported as three days a week. Modelled as 60% attendance."
+      },
+      infosys: {
+        base: "fixed",
+        fixed: 10,
+        note: "Publicly reported as at least 10 days a month for most employees. Senior levels may be four days a week."
+      },
+      hcltech: {
+        base: "60-12",
+        note: "Publicly reported as three days a week and 12 days a month for middle and senior staff; other teams vary. Modelled as 60% with a 12-day cap."
+      },
+      "tech-mahindra": {
+        base: "60-12",
+        note: "Publicly reported as three days a week (about 12 days a month). Modelled as 60% with a 12-day cap."
+      },
+      cognizant: {
+        base: "3-week",
+        note: "Publicly reported as an average of three days a week; team leaders may vary it. Modelled as 60% attendance."
+      }
+    };
+
+    function policyValue(id) {
+      const raw = document.getElementById(id).value.trim();
+      return raw === "" ? NaN : Number(raw);
+    }
+
+    function currentPolicy() {
+      const selected = document.getElementById("policyPreset").value;
+      const company = companyPresets[selected];
+      const preset = company ? company.base : selected;
+      const workweek = selectedWorkdays();
+      if (preset === "custom") {
+        const capValue = document.getElementById("customCap").value.trim();
+        return {
+          kind: "custom",
+          rate: policyValue("customRate") / 100,
+          cap: capValue === "" ? null : Number(capValue),
+          fixed: null
+        };
+      }
+      if (preset === "fixed") {
+        return {
+          kind: "fixed",
+          rate: 0,
+          cap: null,
+          fixed: company && Number.isFinite(company.fixed) ? company.fixed : policyValue("fixedOfficeDays")
+        };
+      }
+      const config = policyPresets[preset] || policyPresets["60-12"];
+      if (config.daysPerWeek !== undefined) {
+        return {
+          kind: "weekly",
+          rate: workweek.length ? Math.min(1, config.daysPerWeek / workweek.length) : 0,
+          cap: null,
+          fixed: null
+        };
+      }
+      return { kind: "rate", rate: config.rate, cap: config.cap, fixed: null };
+    }
+
+    function updatePolicyUI() {
+      const selected = document.getElementById("policyPreset").value;
+      const company = companyPresets[selected];
+      const preset = company ? company.base : selected;
+      const custom = !company && preset === "custom";
+      const fixed = !company && preset === "fixed";
+      document.getElementById("customPolicy").hidden = !custom;
+      document.getElementById("fixedPolicy").hidden = !fixed;
+      document.getElementById("customRate").disabled = !custom;
+      document.getElementById("customCap").disabled = !custom;
+      document.getElementById("fixedOfficeDays").disabled = !fixed;
+      document.getElementById("workPortals").hidden = selected !== "capgemini";
+
+      const policy = currentPolicy();
+      const rateValid = Number.isFinite(policy.rate) && policy.rate >= 0 && policy.rate <= 1;
+      const capValid = policy.cap === null || (Number.isFinite(policy.cap) && policy.cap >= 0);
+      let note;
+      if (company) {
+        note = `${company.note} Example only; check your HR policy.`;
+      } else if (fixed) {
+        note = Number.isFinite(policy.fixed) && policy.fixed >= 0
+          ? `A fixed requirement of ${policy.fixed} office ${policy.fixed === 1 ? "day" : "days"} each month, limited to your effective working days.`
+          : "Enter the number of office days your company requires each month.";
+      } else if (custom) {
+        note = rateValid && capValid
+          ? `${Math.round(policy.rate * 1000) / 10}% of effective working days${policy.cap === null ? ", with no monthly cap" : `, capped at ${policy.cap} ${policy.cap === 1 ? "day" : "days"}`}.`
+          : "Enter an attendance percentage between 0 and 100, and a cap of zero or more (or leave it blank).";
+      } else if (policy.kind === "weekly") {
+        const days = policyPresets[preset].daysPerWeek;
+        const workweek = selectedWorkdays();
+        note = workweek.length
+          ? `${days} office ${days === 1 ? "day" : "days"} a week — ${Math.round(policy.rate * 100)}% of your ${workweek.length}-day workweek.`
+          : "Choose at least one usual working day to apply a weekly policy.";
+      } else if (policy.cap === null) {
+        note = `${Math.round(policy.rate * 100)}% of effective working days, with no monthly cap.`;
+      } else {
+        note = `${Math.round(policy.rate * 100)}% of effective working days, capped at ${policy.cap} days.`;
+      }
+      setText(document.getElementById("policyNote"), note);
     }
 
     function parseMonthYear(value) {
@@ -600,17 +860,21 @@
       }
       document.getElementById("workingDaysPreviewNote").textContent = working
         ? `${working} working ${working === 1 ? "day" : "days"} in ${monthFormatter.format(first)}. Highlighted days come from your workweek.`
-        : "No working days selected. Choose your usual working days in Attendance details.";
+        : "No working days selected. Choose your usual working days under Adjust your workweek.";
     }
 
     function calculateDays(input) {
       const absences = input.declaredHolidays + input.leavesApplied + input.btoExemptions;
-      const effectiveWorkingDays = input.workingDays - absences;
-      const rawOfficeDays = effectiveWorkingDays * input.attendanceRate;
-      let officeDays = Math.round(rawOfficeDays);
+      const effectiveWorkingDays = Math.max(0, input.workingDays - absences);
+      const isFixed = Number.isFinite(input.fixedOfficeDays);
+      const rawOfficeDays = isFixed
+        ? Math.min(input.fixedOfficeDays, effectiveWorkingDays)
+        : effectiveWorkingDays * input.attendanceRate;
+      let officeDays = isFixed ? rawOfficeDays : Math.round(rawOfficeDays);
 
-      if (Math.abs(input.attendanceRate - 0.6) < 1e-9) officeDays = Math.min(officeDays, 12);
-      if (Math.abs(input.attendanceRate - 0.8) < 1e-9) officeDays = Math.min(officeDays, 16);
+      if (!isFixed && Number.isFinite(input.officeCap)) {
+        officeDays = Math.min(officeDays, input.officeCap);
+      }
 
       officeDays = Math.max(officeDays, 0);
       const rawPendingOfficeDays = Math.max(rawOfficeDays - input.officeDone, 0);
@@ -650,19 +914,72 @@
     }
 
     function validate(input) {
-      const fields = ["workingDays", "declaredHolidays", "leavesApplied", "btoExemptions", "attendanceRate", "officeDone"];
+      const fields = ["workingDays", "declaredHolidays", "leavesApplied", "btoExemptions", "officeDone"];
       for (const field of fields) {
         if (!Number.isFinite(input[field])) return `Invalid value for ${field}.`;
         if (input[field] < 0) return `${field} cannot be negative.`;
       }
-      if (input.attendanceRate !== 0.6 && input.attendanceRate !== 0.8) {
-        return "Choose an attendance rate of 60% or 80%.";
+      if (input.policyKind === "fixed" || Number.isFinite(input.fixedOfficeDays)) {
+        if (!Number.isFinite(input.fixedOfficeDays) || input.fixedOfficeDays < 0) {
+          return "Enter a valid fixed office-day requirement.";
+        }
+      } else {
+        if (!Number.isFinite(input.attendanceRate) || input.attendanceRate < 0 || input.attendanceRate > 1) {
+          return "The attendance rate must be between 0% and 100%.";
+        }
+        if (input.officeCap !== null && input.officeCap !== undefined
+          && (!Number.isFinite(input.officeCap) || input.officeCap < 0)) {
+          return "The monthly cap must be zero or more, or left blank.";
+        }
       }
       if (input.workingDays < input.declaredHolidays + input.leavesApplied + input.btoExemptions) {
         return "Public/regional holidays, planned leave and BTO exemptions cannot exceed working days.";
       }
       if (input.officeDone > input.workingDays) return "Work from office done cannot exceed working days.";
       return "";
+    }
+
+    function remainingWorkingDays(year, month1to12, workdays, today = new Date()) {
+      const monthStart = new Date(year, month1to12 - 1, 1);
+      const monthEnd = new Date(year, month1to12, 0);
+      const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      if (todayStart > monthEnd) return 0;
+      const start = todayStart < monthStart ? monthStart : todayStart;
+      let count = 0;
+      for (let date = new Date(start); date <= monthEnd; date.setDate(date.getDate() + 1)) {
+        if (workdays.includes(date.getDay())) count++;
+      }
+      return count;
+    }
+
+    function updatePace(values) {
+      const block = document.getElementById("paceBlock");
+      const parsed = parseMonthYear(document.getElementById("monthYear").value);
+      const workdays = selectedWorkdays();
+      if (!parsed || !workdays.length) {
+        block.hidden = true;
+        return;
+      }
+      const remaining = remainingWorkingDays(parsed.year, parsed.month, workdays);
+      if (!remaining) {
+        block.hidden = true;
+        return;
+      }
+      const now = new Date();
+      const future = parsed.year > now.getFullYear()
+        || (parsed.year === now.getFullYear() && parsed.month > now.getMonth() + 1);
+      const perWeek = values.pendingOfficeDays / (remaining / workdays.length);
+      const rounded = Math.round(perWeek * 10) / 10;
+      document.getElementById("daysLeftValue").textContent = remaining;
+      document.getElementById("paceValue").textContent = Number.isInteger(rounded)
+        ? rounded : rounded.toFixed(1);
+      let note = future
+        ? `All ${remaining} working ${remaining === 1 ? "day" : "days"} in the month still count.`
+        : `${remaining} working ${remaining === 1 ? "day" : "days"} left, including today.`;
+      if (workdays.length !== 5) note += ` Based on your ${workdays.length}-day workweek.`;
+      if (values.pendingOfficeDays === 0) note = "This month's requirement is already met. " + note;
+      setText(document.getElementById("paceNote"), note);
+      block.hidden = false;
     }
 
     function render(values) {
@@ -673,6 +990,7 @@
       document.getElementById("rawPendingOfficeDays").textContent = values.rawPendingOfficeDays.toFixed(1);
       document.getElementById("homeDays").textContent = values.homeDays;
       document.getElementById("result").hidden = false;
+      updatePace(values);
     }
 
     function setText(element, value) {
@@ -735,6 +1053,7 @@
     }
 
     function readInputs(form) {
+      const policy = currentPolicy();
       return {
         workingDays: readNumber(form, "workingDays"),
         declaredHolidays: readNumber(form, "declaredHolidays"),
@@ -742,7 +1061,10 @@
         btoExemptions: readNumber(form, "btoExemptions"),
         officeDone: readNumber(form, "officeDone"),
         // ponytail: keep input manual and local; add HR-system integration only if requested.
-        attendanceRate: readNumber(form, "attendanceRate") / 100
+        attendanceRate: policy.rate,
+        officeCap: policy.cap,
+        fixedOfficeDays: policy.fixed,
+        policyKind: policy.kind
       };
     }
 
@@ -1161,6 +1483,13 @@
     });
 
     document.getElementById("officeTarget").addEventListener("input", renderPlanner);
+    document.getElementById("policyPreset").addEventListener("change", function () {
+      updatePolicyUI();
+      updatePlanner();
+    });
+    for (const id of ["customRate", "customCap", "fixedOfficeDays"]) {
+      document.getElementById(id).addEventListener("input", updatePolicyUI);
+    }
     let validationTimer = 0;
     function runValidation() {
       clearTimeout(validationTimer);
@@ -1234,6 +1563,21 @@
       console.assert(b.pendingOfficeDays === 11, "Expected pendingOfficeDays=11");
       console.assert(b.homeDays === 4, "Expected homeDays=4 for 80%");
 
+      const capped = calculateDays({
+        workingDays: 23, declaredHolidays: 0, leavesApplied: 0, btoExemptions: 0, officeDone: 0, attendanceRate: 0.6, officeCap: 12
+      });
+      console.assert(capped.officeDays === 12, "Expected 60% to be capped at 12 office days");
+
+      const noCap = calculateDays({
+        workingDays: 23, declaredHolidays: 0, leavesApplied: 0, btoExemptions: 0, officeDone: 0, attendanceRate: 0.6, officeCap: null
+      });
+      console.assert(noCap.officeDays === 14, "Expected 60% without a cap to require 14 office days");
+
+      const fixedPolicy = calculateDays({
+        workingDays: 23, declaredHolidays: 0, leavesApplied: 0, btoExemptions: 0, officeDone: 0, attendanceRate: 0, fixedOfficeDays: 10
+      });
+      console.assert(fixedPolicy.officeDays === 10, "Expected a fixed policy to require 10 office days");
+
       const plannerCase = {
         workingDays: 23, declaredHolidays: 0, leavesApplied: 0, btoExemptions: 0, officeDone: 0, attendanceRate: 0.6
       };
@@ -1282,6 +1626,7 @@
     }
     calendarMonth = monthYearInput.value;
     renderCalendar();
+    updatePolicyUI();
     setWorkingDaysFromMonth();
     updatePlanner();
 
@@ -1333,6 +1678,7 @@
         if (removed) setCalendarStatus(`${removed} ${removed === 1 ? "date was" : "dates were"} cleared because your workweek changed.`);
         else setCalendarStatus("");
         document.getElementById("dateError").textContent = "";
+        updatePolicyUI();
         setWorkingDaysFromMonth();
         clearResults();
       });
