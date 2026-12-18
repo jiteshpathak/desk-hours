@@ -11,7 +11,7 @@
   var dailyNoteEl = document.getElementById("dailyNote");
   var noteDayEl = document.getElementById("noteDay");
 
-  var dateFormatter = new Intl.DateTimeFormat(undefined, {
+  var dateFormatter = new Intl.DateTimeFormat("en-GB", {
     weekday: "long",
     day: "numeric",
     month: "long"
@@ -21,7 +21,7 @@
     minute: "2-digit",
     hour12: true
   });
-  var weekdayFormatter = new Intl.DateTimeFormat(undefined, { weekday: "long" });
+  var weekdayFormatter = new Intl.DateTimeFormat("en-GB", { weekday: "long" });
 
   var dayNotes = [
     "You are allowed to close the laptop at a normal hour.",

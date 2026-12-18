@@ -278,7 +278,6 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .error:empty { display: none; }
 .status { margin: 0; color: var(--ink-soft); font-size: 13px; line-height: 1.45; }
 .status:empty { display: none; }
-.status[role="status"]:not(:empty) { color: var(--ink-soft); }
 
 /* Footer */
 .site-footer { width: 100%; border-top: 1px solid var(--rule); }
