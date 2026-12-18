@@ -1,0 +1,56 @@
+name: Company policy request
+description: Suggest a company office-attendance policy to add to the calculator.
+title: "Add a company policy"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping make the calculator useful beyond one company.
+
+        Policies change often, so please include a source and the date you checked it. Do not share confidential documents or personal information.
+  - type: input
+    id: company
+    attributes:
+      label: Company
+      description: Which company does this policy belong to?
+      placeholder: "Example: Acme India"
+    validations:
+      required: true
+  - type: textarea
+    id: policy
+    attributes:
+      label: Policy details
+      description: How many office days are required, and how is the requirement calculated?
+      placeholder: "Example: 3 days a week. Approved leave reduces the requirement. There is a 12-day monthly cap."
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Link to a public article, HR policy page, or offer letter. Do not attach confidential documents.
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: verified
+    attributes:
+      label: Last verified
+      description: When did you last confirm this policy?
+      placeholder: December 2026
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Optional context, such as role, location, or exceptions.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The policy is current and applies to employees in India.
+          required: true
+        - label: I have not included personal or confidential information.
+          required: true
