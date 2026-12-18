@@ -1,0 +1,1771 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Plan your work-from-office days: set your company's attendance policy, month, holidays and leave to see required office days, home days and longer-break ideas." />
+  <meta name="theme-color" id="themeColor" content="#f5f8f6" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="WFO Calculator" />
+  <meta property="og:description" content="Plan your work-from-office days: required office days, home days and longer-break ideas from your company policy, month, holidays and leave." />
+  <meta property="og:url" content="https://jiteshpathak.github.io/wfo-calculator/wfo/" />
+  <meta property="og:site_name" content="Desk Hours" />
+  <meta property="og:image" content="https://jiteshpathak.github.io/wfo-calculator/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="WFO Calculator preview: a September summary card showing 12 required office days, 7 done and 5 still to attend." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WFO Calculator" />
+  <meta name="twitter:description" content="Plan your work-from-office days: required office days, home days and longer-break ideas from your company policy, month, holidays and leave." />
+  <meta name="twitter:image" content="https://jiteshpathak.github.io/wfo-calculator/og-image.png" />
+  <meta name="twitter:image:alt" content="WFO Calculator preview: a September summary card showing 12 required office days, 7 done and 5 still to attend." />
+  <title>WFO Calculator · Desk Hours</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23146b5d'/%3E%3Crect x='6' y='6' width='20' height='19' rx='4' fill='white'/%3E%3Crect x='8' y='9' width='16' height='8' rx='2' fill='%23146b5d'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='white'/%3E%3Ccircle cx='20' cy='12' r='1.5' fill='white'/%3E%3Cpath d='M9.5 16c.2-1.6 1.1-2.2 2.5-2.2s2.3.6 2.5 2.2m3 0c.2-1.6 1.1-2.2 2.5-2.2s2.3.6 2.5 2.2' fill='white'/%3E%3Ccircle cx='10' cy='21' r='1' fill='%23146b5d'/%3E%3Ccircle cx='22' cy='21' r='1' fill='%23146b5d'/%3E%3Cpath d='M10 25v1m12-1v1' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f8f6;
+      --surface: #fff;
+      --text: #172826;
+      --muted: #52665d;
+      --border: #dfe8e3;
+      --field-border: #cedbd4;
+      --focus: #116657;
+      --button: #146b5d;
+      --accent: #126454;
+      --soft: #eaf5ef;
+      --soft-strong: #dcefe5;
+      --day-bg: #f4f7f5;
+      --danger: #b00020;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101a17;
+      --surface: #1b2923;
+      --text: #e7f2eb;
+      --muted: #b0c5b9;
+      --border: #344a3e;
+      --field-border: #496052;
+      --focus: #8dddc2;
+      --button: #146b5d;
+      --accent: #8dddc2;
+      --soft: #213e31;
+      --soft-strong: #285443;
+      --day-bg: #24352b;
+      --danger: #ff7b72;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      line-height: 1.45;
+    }
+    .top {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .top-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 12px 28px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; font-size: 15px; font-weight: 700; }
+    .suite-home { color: var(--focus); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    .suite-home:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .brand-sep { color: var(--muted); font-weight: 400; }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+    }
+    .portal-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
+    .work-portals { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
+    a { color: var(--focus); font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .portal-link { display: inline-flex; align-items: center; min-height: 44px; }
+    main { max-width: 1200px; margin: auto; padding: 50px 28px 72px; }
+    .intro { margin-bottom: 30px; }
+    .intro p { margin: 8px 0 0; font-size: 16px; }
+    h1 { margin: 0; font-size: clamp(29px, 3vw, 40px); letter-spacing: -.035em; line-height: 1.15; font-weight: 650; }
+    h2 { margin: 0; font-size: 19px; line-height: 1.25; letter-spacing: -.015em; }
+    h3 { margin: 0; font-size: 16px; }
+    p { color: var(--muted); }
+    .app { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 24px; align-items: start; }
+    .calculator, .panel {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 25px;
+    }
+    .side { display: grid; gap: 18px; min-width: 0; }
+    .side .panel { padding: 22px; }
+    .section-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
+    .section-head p { margin: 5px 0 0; font-size: 14px; }
+    .month-field { width: 155px; }
+    .month-field label { margin-bottom: 6px; }
+    .working-days-field { display: flex; gap: 8px; }
+    .working-days-field input { flex: 1 1 auto; min-width: 0; }
+    .working-days-cell.expanded { grid-column: 1 / -1; }
+    .working-days-cell.expanded .working-days-field { max-width: 260px; }
+    input[readonly] { background: var(--day-bg); color: var(--muted); cursor: pointer; appearance: textfield; }
+    input[readonly]::-webkit-outer-spin-button, input[readonly]::-webkit-inner-spin-button { appearance: none; margin: 0; }
+    .field-button {
+      flex: 0 0 44px; width: 44px; display: grid; place-items: center; padding: 0;
+      border: 1px solid var(--field-border); background: var(--surface); color: var(--muted); border-radius: 8px;
+    }
+    .field-button:hover { color: var(--focus); border-color: var(--focus); }
+    .field-button[aria-expanded="true"] { color: var(--focus); border-color: var(--focus); background: var(--soft); }
+    .field-button svg { width: 20px; height: 20px; }
+    .mini-calendar { margin-top: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+    .mini-calendar-title { margin: 0 0 6px; color: var(--text); font-size: 13px; font-weight: 600; }
+    .mini-calendar-weekdays, .mini-calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; }
+    .mini-calendar-weekdays { font-size: 10px; color: var(--muted); }
+    .mini-calendar-days { margin-top: 6px; }
+    .mini-calendar-days span { display: grid; place-items: center; min-height: 24px; border-radius: 5px; font-size: 12px; color: var(--muted); }
+    .mini-calendar-days .is-working { background: var(--soft); color: var(--text); font-weight: 600; }
+    .mini-calendar-days .is-off { color: var(--muted); }
+    .mini-calendar-note { margin: 8px 0 0; }
+    .mark-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 10px; }
+    .mark-summary .status { flex: 1 1 160px; margin: 0; }
+    .mark-summary button { min-height: 44px; padding: 8px 12px; font-size: 13px; }
+    .date-list-empty { margin: 10px 0 0; }
+    .month-nav { flex: 0 0 44px; padding: 0; font-size: 20px; line-height: 1; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .policy-details { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 18px; }
+    .policy-details > div { flex: 1 1 180px; min-width: 0; }
+    .policy-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 5px 0 0; }
+    .policy-links a, .policy-links .link-button {
+      display: inline-flex; align-items: center; min-height: 28px; padding: 0 2px;
+    }
+    .link-button {
+      min-height: 28px; padding: 0 2px; border: 0; background: none; color: var(--focus);
+      font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+      text-decoration-thickness: 1px; cursor: pointer;
+    }
+    .link-button:hover { filter: none; text-decoration-thickness: 2px; }
+    .link-button:active { transform: none; }
+    .sources-dialog {
+      width: min(560px, calc(100vw - 32px));
+      max-height: min(80vh, 720px);
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text);
+      overflow: auto;
+      box-shadow: 0 18px 50px rgba(8, 24, 18, .24);
+    }
+    .sources-dialog::backdrop { background: rgba(8, 24, 18, .5); }
+    .sources-dialog-inner { padding: 20px 22px 24px; }
+    .sources-dialog-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .sources-dialog h2 { font-size: 17px; }
+    .dialog-close {
+      flex: 0 0 44px; width: 44px; min-width: 44px; padding: 0;
+      display: grid; place-items: center;
+      border: 1px solid var(--field-border); background: transparent; color: var(--text);
+    }
+    .dialog-close svg { width: 18px; height: 18px; }
+    .sources-dialog .field-note { margin: 8px 0 0; font-size: 13px; }
+    .policy-source-list { margin: 14px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+    .policy-source-list li { margin: 6px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 13px; }
+    .field-note { font-size: 12px; margin: 5px 0 0; color: var(--muted); }
+    input, select {
+      width: 100%;
+      padding: 9px 12px;
+      min-height: 44px;
+      border: 1px solid var(--field-border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+    }
+    input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--focus);
+      border-color: var(--focus);
+      outline-offset: 2px;
+    }
+    input[type="checkbox"] { width: auto; min-height: 0; accent-color: var(--accent); }
+    button {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--button);
+      background: var(--button);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    button.secondary {
+      border-color: var(--field-border);
+      background: transparent;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .theme-toggle { width: 44px; padding: 0; display: inline-grid; place-items: center; }
+    .theme-toggle svg { width: 20px; height: 20px; }
+    .theme-moon, [data-theme="dark"] .theme-sun { display: none; }
+    [data-theme="dark"] .theme-moon { display: block; }
+    button:hover { filter: brightness(.94); }
+    button:active { transform: translateY(1px); }
+    .error { color: var(--danger); margin-top: 10px; white-space: pre-wrap; font-weight: 600; font-size: 14px; }
+    .error:empty, .status:empty { display: none; }
+    .result { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 22px; }
+    .result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 14px; }
+    .pace { margin-top: 16px; padding: 14px 15px; border-radius: 10px; background: var(--soft); }
+    .pace-figures { display: flex; flex-wrap: wrap; gap: 8px 30px; }
+    .pace-value { margin-top: 2px; font-size: 22px; font-weight: 650; }
+    .pace-accent { color: var(--accent); }
+    .pace-note { margin: 8px 0 0; font-size: 12px; }
+    .metric-title { font-size: 13px; color: var(--muted); }
+    .metric-value { margin-top: 4px; font-size: 23px; font-weight: 650; }
+    .small, .status { font-size: 13px; color: var(--muted); }
+    .signature { max-width: 1200px; margin: 0 auto 20px; padding: 0 28px; text-align: center; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px; }
+    .signature p { margin: 0; }
+    .coffee-link {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+      border: 1px solid var(--field-border); border-radius: 999px; background: var(--surface);
+      color: var(--text); font-size: 14px; font-weight: 600; text-decoration: none;
+      transition: border-color .12s ease, background-color .12s ease;
+    }
+    .coffee-link:hover { border-color: var(--focus); background: var(--soft); }
+    .coffee-link svg { width: 18px; height: 18px; color: var(--accent); }
+    .visit-count { flex-basis: 100%; margin: 0; font-size: 12px; color: var(--muted); }
+    .disclaimer { flex-basis: 100%; margin: 0; font-size: 12px; color: var(--muted); }
+    details { margin-top: 18px; font-size: 13px; color: var(--muted); }
+    summary { cursor: pointer; font-weight: 600; min-height: 44px; display: list-item; padding-top: 10px; }
+    .info-heading { display: flex; align-items: center; min-height: 44px; }
+    .info-heading label { margin: 0; }
+    button.info-toggle {
+      width: 44px; min-width: 44px; height: 44px; padding: 0;
+      display: grid; place-items: center; border: 0; background: transparent; color: var(--muted);
+    }
+    .info-toggle span {
+      display: grid; place-items: center; width: 18px; height: 18px;
+      border: 1px solid currentColor; border-radius: 50%; line-height: 1;
+    }
+    .info-toggle:hover, .info-toggle[aria-expanded="true"] { color: var(--focus); }
+    .info-text { font-size: 13px; margin: 0 0 8px; }
+    .details-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    fieldset.schedule { border: 0; padding: 0; margin: 8px 0; }
+    .schedule legend { padding: 0; font-weight: 600; }
+    .weekday-options { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+    .weekday-options label { display: flex; align-items: center; gap: 4px; min-height: 44px; font-size: 0.85rem; }
+    .target-row { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-top: 22px; }
+    .target-row label { margin: 0; font-size: 14px; }
+    .planner-target { font-size: 24px; line-height: 1; font-weight: 650; }
+    .planner input[type="range"] { padding: 0; border: 0; accent-color: var(--accent); min-height: 44px; margin: 5px 0 0; }
+    .slider-note { margin: 0; color: var(--muted); font-size: 13px; }
+    .planner-result { margin-top: 18px; padding: 14px 15px; border-radius: 10px; background: var(--soft); }
+    .planner-result span { display: block; font-size: 13px; color: var(--muted); }
+    .planner-result strong { display: block; margin-top: 2px; font-size: 22px; color: var(--accent); }
+    .planner-examples { padding-left: 20px; margin: 12px 0 0; color: var(--muted); font-size: 13px; }
+    .planner-examples li + li { margin-top: 5px; }
+    .date-editor { border-top: 1px solid var(--border); padding-top: 4px; }
+    .dates label { margin-top: 10px; }
+    .dates button { margin-top: 10px; }
+    .calendar-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
+    .calendar-header button { margin: 0; }
+    .calendar-header strong { color: var(--text); font-size: 14px; text-align: center; }
+    .calendar-weekdays, .calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .calendar-weekdays { margin-top: 8px; color: var(--muted); text-align: center; font-size: 11px; }
+    .calendar-days button {
+      position: relative; margin: 0; padding: 0 0 3px; min-width: 0; min-height: 44px;
+      border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--text);
+      font-size: 13px; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      transition: background-color .12s ease, color .12s ease, border-color .12s ease;
+    }
+    .calendar-days button:not(:disabled):hover { background: var(--soft); }
+    .calendar-days button.marked { background: var(--soft); }
+    .calendar-days button.marked:not(:disabled):hover { background: var(--soft-strong); }
+    .calendar-days button[aria-pressed="true"] { border-color: var(--button); background: var(--button); color: #fff; font-weight: 700; }
+    .calendar-days button[aria-pressed="true"]::after { background: #fff; }
+    .calendar-days button:disabled { color: var(--muted); opacity: .5; cursor: not-allowed; }
+    .calendar-days button.marked::after {
+      content: ""; position: absolute; bottom: 4px; left: calc(50% - 4px);
+      width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+    }
+    .calendar-days button.marker-leave::after { border-radius: 1px; }
+    .calendar-days button.marked::before {
+      content: "Click to remove"; position: absolute; bottom: calc(100% - 2px); left: 50%;
+      transform: translateX(-50%) scale(.96); padding: 3px 7px; border-radius: 6px;
+      background: var(--text); color: var(--bg); font-size: 11px; font-weight: 500; white-space: nowrap;
+      opacity: 0; pointer-events: none; transition: opacity .1s ease, transform .1s ease; z-index: 2;
+    }
+    .calendar-days button.marked:not(:disabled):hover::before,
+    .calendar-days button.marked:focus-visible::before { opacity: 1; transform: translateX(-50%) scale(1); }
+    input[readonly]:hover { border-color: var(--focus); }
+    input[readonly]:focus { border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 22%, transparent); }
+    .calendar-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+    .calendar-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .calendar-legend span::before { content: ""; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+    .calendar-legend .marker-leave::before { border-radius: 1px; }
+    .calendar-legend .marker-selected::before { background: var(--button); border-radius: 2px; }
+    .calendar-selection-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .calendar-selection-row .status { margin: 0; }
+    .clear-selection {
+      flex: 0 0 auto; min-height: 44px; padding: 0 6px; border: 0; background: transparent;
+      color: var(--focus); font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+    }
+    .date-list, .break-list { list-style: none; padding: 0; margin: 12px 0 0; }
+    .break-list:not(:empty) { border-top: 1px solid var(--border); padding-top: 14px; }
+    .date-list li, .break-list > li + li { border-top: 1px solid var(--border); padding: 10px 0; }
+    .date-list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .date-list button { margin: 0; }
+    .break-list strong { display: block; }
+    .break-list p { margin: 8px 0; font-size: 14px; }
+    .break-list button { margin-top: 6px; }
+    .days { display: grid; grid-template-columns: repeat(auto-fit, minmax(54px, 1fr)); gap: 6px; margin: 14px 0; }
+    .day { padding: 9px 2px; background: var(--day-bg); border-radius: 8px; text-align: center; font-size: 11px; color: var(--muted); }
+    .day strong { display: block; margin: 2px 0; color: var(--text); font-size: 17px; }
+    .day.leave { background: var(--soft-strong); color: var(--accent); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 850px) {
+      .app { grid-template-columns: 1fr; }
+      .side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .top-inner { padding: 12px 16px; }
+      .portal-links { gap: 8px 12px; font-size: 14px; }
+      main { padding: 32px 16px 48px; }
+      .side { grid-template-columns: 1fr; }
+      .calculator, .side .panel { padding: 18px; }
+      .grid { gap: 14px; }
+      .result-grid, .details-grid { gap: 10px; }
+      .metric-value { font-size: 20px; }
+    }
+    @media (min-width: 371px) and (max-width: 420px) {
+      .result-grid .info-heading { min-height: 60px; }
+    }
+    @media (max-width: 370px) {
+      .grid { grid-template-columns: 1fr; }
+      .result-grid, .details-grid { grid-template-columns: 1fr; }
+      .calendar-weekdays, .calendar-days { margin-left: -18px; margin-right: -18px; }
+    }
+  </style>
+  <script>
+    let themeStorageUnavailable = false;
+    let initialTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    try {
+      const savedTheme = localStorage.getItem("desk-hours-theme");
+      if (savedTheme === "light" || savedTheme === "dark") initialTheme = savedTheme;
+    } catch (error) {
+      themeStorageUnavailable = true;
+    }
+    document.documentElement.dataset.theme = initialTheme;
+    document.getElementById("themeColor").content = initialTheme === "dark" ? "#101a17" : "#f5f8f6";
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand"><a class="suite-home" href="../index.html" aria-label="Back to Desk Hours">&larr; Desk Hours</a><span class="brand-sep" aria-hidden="true">/</span><img class="brand-mark" alt="" width="30" height="30" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23146b5d'/%3E%3Crect x='6' y='6' width='20' height='19' rx='4' fill='white'/%3E%3Crect x='8' y='9' width='16' height='8' rx='2' fill='%23146b5d'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='white'/%3E%3Ccircle cx='20' cy='12' r='1.5' fill='white'/%3E%3Cpath d='M9.5 16c.2-1.6 1.1-2.2 2.5-2.2s2.3.6 2.5 2.2m3 0c.2-1.6 1.1-2.2 2.5-2.2s2.3.6 2.5 2.2' fill='white'/%3E%3Ccircle cx='10' cy='21' r='1' fill='%23146b5d'/%3E%3Ccircle cx='22' cy='21' r='1' fill='%23146b5d'/%3E%3Cpath d='M10 25v1m12-1v1' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" /><span>WFO Calculator</span></div>
+      <nav class="portal-links" aria-label="Work portals">
+        <div id="workPortals" class="work-portals" hidden>
+          <a class="portal-link" href="https://app.powerbi.com/groups/me/apps/6f4ae522-2fd8-45ca-a804-2ed5d4a8e8af/reports/4d40403e-5420-4706-a0e2-4b5506bba222/f84c245977c212868c69?experience=power-bi" target="_blank" rel="noopener noreferrer">Open TIO portal <span class="sr-only">(opens in new tab)</span></a>
+          <a class="portal-link" href="https://eu3.replicon.com/Capgemini/saml2/sp-sso/post?global=1" target="_blank" rel="noopener noreferrer">Open Replicon <span class="sr-only">(opens in new tab)</span></a>
+        </div>
+        <button id="themeToggle" class="secondary theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+          <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Plan your office days.</h1>
+      <p>See your attendance requirement and make the most of your leave. Results update as you type.</p>
+      <div id="themeStatus" class="status" role="status"></div>
+    </div>
+    <div class="app">
+      <section class="calculator" aria-labelledby="attendanceHeading">
+        <form id="calcForm">
+          <div class="section-head">
+            <div>
+              <h2 id="attendanceHeading">Your attendance</h2>
+              <p>Update your days and choose your company's policy.</p>
+            </div>
+            <div class="month-field">
+              <label for="monthYear">Month / Year</label>
+              <input id="monthYear" name="monthYear" type="month" required />
+            </div>
+          </div>
+          <div class="grid" role="group" aria-label="Attendance inputs">
+            <div class="working-days-cell">
+              <label for="workingDays">Working days</label>
+              <div class="working-days-field">
+                <input id="workingDays" name="workingDays" type="number" min="0" step="0.5" value="23" readonly aria-readonly="true" aria-describedby="workingDaysNote" />
+                <button id="workingDaysToggle" class="field-button" type="button" aria-label="Show working days for this month" aria-expanded="false" aria-controls="workingDaysPreview" title="Show this month">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="16" rx="3" />
+                    <path d="M8 3v4m8-4v4M3 10h18" />
+                    <path d="M7.5 14h1m3 0h1m3 0h1M7.5 17.5h1m3 0h1m3 0h1" />
+                  </svg>
+                </button>
+              </div>
+              <p class="field-note" id="workingDaysNote">Calculated from the month and your workweek. Click to see the days.</p>
+              <div id="workingDaysPreview" class="mini-calendar" hidden>
+                <p id="workingDaysPreviewTitle" class="mini-calendar-title"></p>
+                <div class="mini-calendar-weekdays" aria-hidden="true">
+                  <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div id="workingDaysPreviewDays" class="mini-calendar-days" aria-hidden="true"></div>
+                <p id="workingDaysPreviewNote" class="status mini-calendar-note"></p>
+              </div>
+            </div>
+            <div>
+              <label for="declaredHolidays">Public/Regional Holidays</label>
+              <input id="declaredHolidays" name="declaredHolidays" type="number" step="0.5" min="0" value="0" required />
+              <p class="field-note">Holidays observed by your office</p>
+            </div>
+            <div>
+              <label for="leavesApplied">Planned leave</label>
+              <input id="leavesApplied" name="leavesApplied" type="number" step="0.5" min="0" value="0" required />
+              <p class="field-note">Your own planned time off</p>
+            </div>
+            <div>
+              <label for="officeDone">Office days completed</label>
+              <input id="officeDone" name="officeDone" type="number" step="0.5" min="0" value="0" required />
+            </div>
+            <div>
+              <div class="info-heading">
+                <label for="btoExemptions">BTO exemptions</label>
+                <button class="info-toggle" id="btoHelpToggle" type="button" aria-label="About BTO exemptions" aria-expanded="false" aria-controls="btoHelp"><span aria-hidden="true">i</span></button>
+              </div>
+              <input id="btoExemptions" name="btoExemptions" type="number" step="0.5" min="0" value="0" required />
+              <p class="info-text" id="btoHelp" hidden>BTO exemptions are subtracted from working days when calculating your office requirement.</p>
+            </div>
+            <div class="policy-cell">
+              <label for="policyPreset">Company policy</label>
+              <select id="policyPreset" name="policyPreset" required aria-describedby="policyNote">
+                <optgroup label="Popular company examples (reported)">
+                  <option value="capgemini">Capgemini &mdash; 3 days/week, 12 days/month</option>
+                  <option value="tcs">TCS &mdash; 5 days/week</option>
+                  <option value="wipro">Wipro &mdash; 3 days/week</option>
+                  <option value="infosys">Infosys &mdash; 10 days/month</option>
+                  <option value="hcltech">HCLTech &mdash; 3 days/week, 12 days/month</option>
+                  <option value="tech-mahindra">Tech Mahindra &mdash; 3 days/week</option>
+                  <option value="cognizant">Cognizant &mdash; 3 days/week (average)</option>
+                </optgroup>
+                <optgroup label="Policy types">
+                  <option value="60-12" selected>60% &mdash; 12-day monthly cap</option>
+                  <option value="80-16">80% &mdash; 16-day monthly cap</option>
+                  <option value="2-week">2 days in office a week</option>
+                  <option value="3-week">3 days in office a week</option>
+                  <option value="4-week">4 days in office a week</option>
+                  <option value="5-week">5 days in office a week</option>
+                  <option value="fixed">Fixed days each month</option>
+                  <option value="custom">Custom percentage and cap</option>
+                </optgroup>
+              </select>
+              <p class="field-note" id="policyNote"></p>
+              <p class="field-note policy-links">Not listed? <a href="https://github.com/jiteshpathak/wfo-calculator/issues/new?template=policy-request.yml&amp;title=Add%20a%20company%20policy" target="_blank" rel="noopener noreferrer">Request a company policy<span class="sr-only"> (opens in a new tab)</span></a></p>
+              <p class="field-note policy-links"><button id="policySourcesToggle" class="link-button" type="button" aria-haspopup="dialog">Where these examples come from</button></p>
+            </div>
+            <div id="customPolicy" class="policy-details" hidden>
+              <div>
+                <label for="customRate">Required attendance (%)</label>
+                <input id="customRate" name="customRate" type="number" min="0" max="100" step="1" value="60" required disabled />
+              </div>
+              <div>
+                <label for="customCap">Monthly cap (optional)</label>
+                <input id="customCap" name="customCap" type="number" min="0" step="1" placeholder="No cap" disabled />
+                <p class="field-note">Leave blank for no cap.</p>
+              </div>
+            </div>
+            <div id="fixedPolicy" class="policy-details" hidden>
+              <div>
+                <label for="fixedOfficeDays">Office days required each month</label>
+                <input id="fixedOfficeDays" name="fixedOfficeDays" type="number" min="0" step="0.5" value="10" required disabled />
+                <p class="field-note">Limited to your effective working days.</p>
+              </div>
+            </div>
+          </div>
+        </form>
+        <div id="error" class="error" role="alert"></div>
+        <div id="result" class="result" hidden>
+          <h3>Attendance summary</h3>
+          <div class="result-grid">
+            <div class="metric">
+              <div class="info-heading">
+                <div class="metric-title">Effective working days</div>
+                <button class="info-toggle" id="effectiveHelpToggle" type="button" aria-label="About effective working days" aria-expanded="false" aria-controls="effectiveHelp"><span aria-hidden="true">i</span></button>
+              </div>
+              <div class="metric-value" id="effectiveDays"></div>
+              <p class="info-text" id="effectiveHelp" hidden>Working days minus public/regional holidays, planned leave and BTO exemptions.</p>
+            </div>
+            <div class="metric"><div class="info-heading"><div class="metric-title">Required office days</div></div><div class="metric-value" id="officeDays"></div></div>
+            <div class="metric"><div class="info-heading"><div class="metric-title">Still to attend</div></div><div class="metric-value" id="pendingOfficeDays"></div></div>
+          </div>
+          <div class="pace" id="paceBlock" hidden>
+            <div class="pace-figures">
+              <div>
+                <div class="metric-title">Working days left</div>
+                <div class="pace-value" id="daysLeftValue"></div>
+              </div>
+              <div>
+                <div class="metric-title">Office days per week left</div>
+                <div class="pace-value pace-accent" id="paceValue"></div>
+              </div>
+            </div>
+            <p class="pace-note" id="paceNote"></p>
+          </div>
+          <details>
+            <summary>How this is calculated</summary>
+            <p>Requirements are rounded to the nearest whole day. Your company policy sets the percentage and any monthly cap. Office days per week left spreads the remaining requirement across the working weeks left in the month, counting workdays from today with your usual workweek. Individual holiday and leave entries aren't mapped to dates.</p>
+            <div class="details-grid">
+              <div><div class="metric-title">Raw required office days</div><div id="rawOfficeDays"></div></div>
+              <div><div class="metric-title">Raw pending office days</div><div id="rawPendingOfficeDays"></div></div>
+              <div><div class="metric-title">Required home days</div><div id="homeDays"></div></div>
+            </div>
+          </details>
+        </div>
+        <details>
+          <summary>Adjust your workweek</summary>
+          <fieldset class="schedule">
+            <legend>Usual working days</legend>
+            <div class="weekday-options">
+              <label><input type="checkbox" name="workday" value="0" /> Sun</label>
+              <label><input type="checkbox" name="workday" value="1" checked /> Mon</label>
+              <label><input type="checkbox" name="workday" value="2" checked /> Tue</label>
+              <label><input type="checkbox" name="workday" value="3" checked /> Wed</label>
+              <label><input type="checkbox" name="workday" value="4" checked /> Thu</label>
+              <label><input type="checkbox" name="workday" value="5" checked /> Fri</label>
+              <label><input type="checkbox" name="workday" value="6" /> Sat</label>
+            </div>
+            <div id="scheduleError" class="error"></div>
+          </fieldset>
+        </details>
+      </section>
+
+      <aside class="side" aria-label="Leave planning">
+        <section class="panel planner" aria-labelledby="plannerHeading">
+          <div class="section-head"><div><h2 id="plannerHeading">Leave planner</h2><p>See how extra leave changes your office days.</p></div></div>
+          <div id="plannerContent">
+            <div class="target-row">
+              <label for="officeTarget">Office days you want</label>
+              <div class="planner-target"><span id="targetValue"></span> days</div>
+            </div>
+            <input id="officeTarget" type="range" min="0" max="0" step="1" value="0" aria-describedby="plannerNote" />
+            <p id="plannerNote" class="slider-note">Move the slider to choose your office days.</p>
+            <div class="planner-result">
+              <span>Extra leave needed</span>
+              <strong id="extraLeave"></strong>
+              <div class="small" id="leaveExplanation"></div>
+            </div>
+            <div id="examples" hidden>
+              <ul class="planner-examples" id="exampleList"></ul>
+            </div>
+          </div>
+        </section>
+        <section class="panel breaks" aria-labelledby="breaksHeading">
+          <h2 id="breaksHeading">Plan a longer break</h2>
+          <p id="breakStatus" class="status"></p>
+          <details class="date-editor" open>
+            <summary>Mark public holidays and leave</summary>
+            <div class="dates">
+              <p class="status">Marked dates are a planning aid and reset when you reload the page.</p>
+              <div class="calendar-header">
+                <button id="previousCalendarMonth" class="secondary month-nav" type="button" aria-label="Previous calendar month">&#8249;</button>
+                <strong id="calendarMonth" aria-live="polite"></strong>
+                <button id="nextCalendarMonth" class="secondary month-nav" type="button" aria-label="Next calendar month">&#8250;</button>
+              </div>
+              <div class="calendar-weekdays" aria-hidden="true">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+              <div id="calendarDays" class="calendar-days" role="group" aria-label="Choose dates" aria-describedby="calendarHelp"></div>
+              <div class="calendar-legend"><span>Public/regional holiday</span><span class="marker-leave">Planned leave</span><span class="marker-selected">Selected</span></div>
+              <div class="calendar-selection-row">
+                <p id="calendarSelection" class="status" aria-live="polite"></p>
+                <button id="clearSelection" class="clear-selection" type="button" hidden>Clear selection</button>
+              </div>
+              <p id="calendarStatus" class="status" role="status"></p>
+              <p id="calendarHelp" class="status">Select dates, then mark them together. Click a marked date to remove it. Use arrow keys, then Enter or Space. Selections clear when you change month.</p>
+              <label for="markedKind">What are these days?</label>
+              <select id="markedKind">
+                <option value="holiday">Public/regional holiday</option>
+                <option value="holiday-half">Half-day public/regional holiday</option>
+                <option value="leave">Planned leave</option>
+                <option value="leave-half">Half-day planned leave</option>
+              </select>
+              <button id="addDate" class="secondary" type="button">Mark selected dates</button>
+              <div id="dateError" class="error" role="alert"></div>
+              <div id="markSummary" class="mark-summary" hidden>
+                <p id="markSummaryText" class="status"></p>
+                <button id="useMarkedTotals" class="secondary" type="button" hidden>Use marked dates</button>
+              </div>
+              <p id="dateListEmpty" class="status date-list-empty"></p>
+              <ul id="dateList" class="date-list" aria-label="Marked dates this month"></ul>
+              <p id="dateListNote" class="status"></p>
+            </div>
+          </details>
+          <ul id="breakList" class="break-list"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="small signature">
+    <p>made with lots of coffee by <a href="https://github.com/jiteshpathak" target="_blank" rel="noopener noreferrer">jitesh</a></p>
+    <a class="coffee-link" href="https://justathanks.com/jiteshpathak/" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 8h12v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z" />
+        <path d="M16 9.5h2a2.5 2.5 0 0 1 0 5h-2" />
+        <path d="M6 21h8" />
+      </svg>
+      Buy me a coffee
+      <span class="sr-only"> (opens in a new tab)</span>
+    </a>
+    <p id="visitCount" class="visit-count" hidden></p>
+    <p class="disclaimer">Unofficial tool. Not affiliated with any company listed.</p>
+  </footer>
+
+  <dialog id="policySourcesDialog" class="sources-dialog" aria-labelledby="policySourcesTitle">
+    <div class="sources-dialog-inner">
+      <div class="sources-dialog-head">
+        <h2 id="policySourcesTitle">Where the company examples come from</h2>
+        <button id="policySourcesClose" class="dialog-close" type="button" aria-label="Close sources">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <p class="field-note">Publicly reported examples, not official statements or endorsements. This site is not affiliated with any company listed. Policies change and can vary by role, location and team. Check your HR policy. Last checked December 2026.</p>
+      <ul class="policy-source-list">
+        <li><strong>Capgemini</strong> &mdash; employee reports of 3 days/week or 12 days/month; <a href="https://www.glassdoor.co.in/Community/tech-india/what-is-the-bench-policy-at-capgemini-are-people-layed-off-from-bench-after-certain-duration" target="_blank" rel="noopener noreferrer">Glassdoor discussion<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+        <li><strong>TCS</strong> &mdash; five days a week; <a href="https://www.timesnownews.com/business-economy/companies/no-office-no-appraisal-tcs-links-pay-reviews-to-5-day-work-from-office-rule-article-153420420" target="_blank" rel="noopener noreferrer">Times Now, January 2026<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+        <li><strong>Wipro</strong> &mdash; three days a week; <a href="https://www.business-standard.com/companies/news/wipro-s-hybrid-policy-employees-to-work-from-office-three-days-a-week-124101500570_1.html" target="_blank" rel="noopener noreferrer">Business Standard, October 2024<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+        <li><strong>Infosys</strong> &mdash; at least 10 days a month for most employees; <a href="https://www.outlookbusiness.com/ampstories/corporate/infosys-calls-employees-to-office-10-days-work-from-office-policy-mandatoryreadhere" target="_blank" rel="noopener noreferrer">Outlook Business, 2025<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+        <li><strong>HCLTech</strong> &mdash; three days a week and 12 days a month for middle and senior staff; <a href="https://www.livemint.com/companies/news/hcl-tech-to-link-new-leave-policy-with-employees-office-attendance-report-11721387512760.html" target="_blank" rel="noopener noreferrer">Mint, 2024<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+        <li><strong>Tech Mahindra</strong> &mdash; three days a week; <a href="https://www.livemint.com/companies/tech-mahindra-joins-it-peers-initiates-return-to-office-plan-11709223134629.html" target="_blank" rel="noopener noreferrer">Mint, 2024<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+        <li><strong>Cognizant</strong> &mdash; an average of three days a week; <a href="https://content.techgig.com/technology/cognizant-mandates-indian-employees-to-wfo-three-days-a-week/articleshow/108081011.cms" target="_blank" rel="noopener noreferrer">TechGig, 2024<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+      </ul>
+      <p class="field-note"><a href="https://github.com/jiteshpathak/wfo-calculator/issues/new?template=policy-request.yml&amp;title=Suggest%20a%20correction%20to%20a%20company%20policy" target="_blank" rel="noopener noreferrer">Spotted an error? Suggest a correction<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+    </div>
+  </dialog>
+
+  <script>
+    for (const id of ["btoHelp", "effectiveHelp"]) {
+      const help = document.getElementById(id);
+      const toggle = document.getElementById(`${id}Toggle`);
+      toggle.addEventListener("click", () => {
+        help.hidden = !help.hidden;
+        toggle.setAttribute("aria-expanded", String(!help.hidden));
+      });
+    }
+
+    const sourcesDialog = document.getElementById("policySourcesDialog");
+    document.getElementById("policySourcesToggle").addEventListener("click", () => sourcesDialog.showModal());
+    document.getElementById("policySourcesClose").addEventListener("click", () => sourcesDialog.close());
+    sourcesDialog.addEventListener("click", event => {
+      if (event.target === sourcesDialog) sourcesDialog.close();
+    });
+
+    function countScheduledDays(year, month1to12, workingDays) {
+      let count = 0;
+      const daysInMonth = new Date(year, month1to12, 0).getDate();
+      for (let day = 1; day <= daysInMonth; day++) {
+        if (workingDays.includes(new Date(year, month1to12 - 1, day).getDay())) count++;
+      }
+      return count;
+    }
+
+    function countWeekdaysInMonth(year, month1to12) {
+      return countScheduledDays(year, month1to12, [1, 2, 3, 4, 5]);
+    }
+
+    function selectedWorkdays() {
+      return Array.from(document.querySelectorAll('input[name="workday"]:checked'), input => Number(input.value));
+    }
+
+    const policyPresets = {
+      "60-12": { rate: 0.6, cap: 12 },
+      "80-16": { rate: 0.8, cap: 16 },
+      "2-week": { daysPerWeek: 2 },
+      "3-week": { daysPerWeek: 3 },
+      "4-week": { daysPerWeek: 4 },
+      "5-week": { daysPerWeek: 5 }
+    };
+
+    const companyPresets = {
+      capgemini: {
+        base: "60-12",
+        note: "Publicly reported as 3 days a week or 12 days a month. Modelled as 60% with a 12-day cap."
+      },
+      tcs: {
+        base: "5-week",
+        note: "Publicly reported as five days a week. Modelled as 100% attendance."
+      },
+      wipro: {
+        base: "3-week",
+        note: "Publicly reported as three days a week. Modelled as 60% attendance."
+      },
+      infosys: {
+        base: "fixed",
+        fixed: 10,
+        note: "Publicly reported as at least 10 days a month for most employees. Senior levels may be four days a week."
+      },
+      hcltech: {
+        base: "60-12",
+        note: "Publicly reported as three days a week and 12 days a month for middle and senior staff; other teams vary. Modelled as 60% with a 12-day cap."
+      },
+      "tech-mahindra": {
+        base: "60-12",
+        note: "Publicly reported as three days a week (about 12 days a month). Modelled as 60% with a 12-day cap."
+      },
+      cognizant: {
+        base: "3-week",
+        note: "Publicly reported as an average of three days a week; team leaders may vary it. Modelled as 60% attendance."
+      }
+    };
+
+    function policyValue(id) {
+      const raw = document.getElementById(id).value.trim();
+      return raw === "" ? NaN : Number(raw);
+    }
+
+    function currentPolicy() {
+      const selected = document.getElementById("policyPreset").value;
+      const company = companyPresets[selected];
+      const preset = company ? company.base : selected;
+      const workweek = selectedWorkdays();
+      if (preset === "custom") {
+        const capValue = document.getElementById("customCap").value.trim();
+        return {
+          kind: "custom",
+          rate: policyValue("customRate") / 100,
+          cap: capValue === "" ? null : Number(capValue),
+          fixed: null
+        };
+      }
+      if (preset === "fixed") {
+        return {
+          kind: "fixed",
+          rate: 0,
+          cap: null,
+          fixed: company && Number.isFinite(company.fixed) ? company.fixed : policyValue("fixedOfficeDays")
+        };
+      }
+      const config = policyPresets[preset] || policyPresets["60-12"];
+      if (config.daysPerWeek !== undefined) {
+        return {
+          kind: "weekly",
+          rate: workweek.length ? Math.min(1, config.daysPerWeek / workweek.length) : 0,
+          cap: null,
+          fixed: null
+        };
+      }
+      return { kind: "rate", rate: config.rate, cap: config.cap, fixed: null };
+    }
+
+    function updatePolicyUI() {
+      const selected = document.getElementById("policyPreset").value;
+      const company = companyPresets[selected];
+      const preset = company ? company.base : selected;
+      const custom = !company && preset === "custom";
+      const fixed = !company && preset === "fixed";
+      document.getElementById("customPolicy").hidden = !custom;
+      document.getElementById("fixedPolicy").hidden = !fixed;
+      document.getElementById("customRate").disabled = !custom;
+      document.getElementById("customCap").disabled = !custom;
+      document.getElementById("fixedOfficeDays").disabled = !fixed;
+      document.getElementById("workPortals").hidden = selected !== "capgemini";
+
+      const policy = currentPolicy();
+      const rateValid = Number.isFinite(policy.rate) && policy.rate >= 0 && policy.rate <= 1;
+      const capValid = policy.cap === null || (Number.isFinite(policy.cap) && policy.cap >= 0);
+      let note;
+      if (company) {
+        note = `${company.note} Example only; check your HR policy.`;
+      } else if (fixed) {
+        note = Number.isFinite(policy.fixed) && policy.fixed >= 0
+          ? `A fixed requirement of ${policy.fixed} office ${policy.fixed === 1 ? "day" : "days"} each month, limited to your effective working days.`
+          : "Enter the number of office days your company requires each month.";
+      } else if (custom) {
+        note = rateValid && capValid
+          ? `${Math.round(policy.rate * 1000) / 10}% of effective working days${policy.cap === null ? ", with no monthly cap" : `, capped at ${policy.cap} ${policy.cap === 1 ? "day" : "days"}`}.`
+          : "Enter an attendance percentage between 0 and 100, and a cap of zero or more (or leave it blank).";
+      } else if (policy.kind === "weekly") {
+        const days = policyPresets[preset].daysPerWeek;
+        const workweek = selectedWorkdays();
+        note = workweek.length
+          ? `${days} office ${days === 1 ? "day" : "days"} a week — ${Math.round(policy.rate * 100)}% of your ${workweek.length}-day workweek.`
+          : "Choose at least one usual working day to apply a weekly policy.";
+      } else if (policy.cap === null) {
+        note = `${Math.round(policy.rate * 100)}% of effective working days, with no monthly cap.`;
+      } else {
+        note = `${Math.round(policy.rate * 100)}% of effective working days, capped at ${policy.cap} days.`;
+      }
+      setText(document.getElementById("policyNote"), note);
+    }
+
+    function parseMonthYear(value) {
+      const parts = value.split("-");
+      if (parts.length !== 2) return null;
+      const year = Number(parts[0]);
+      const month = Number(parts[1]);
+      if (!Number.isInteger(year) || !Number.isInteger(month) || month < 1 || month > 12) return null;
+      return { year, month };
+    }
+
+    function setWorkingDaysFromMonth() {
+      const monthInput = document.getElementById("monthYear");
+      const workingDaysInput = document.getElementById("workingDays");
+      const parsed = parseMonthYear(monthInput.value);
+      if (!parsed) return;
+      const workdays = selectedWorkdays();
+      workingDaysInput.value = workdays.length
+        ? countScheduledDays(parsed.year, parsed.month, workdays) : 0;
+      renderWorkingDaysPreview();
+    }
+
+    function renderWorkingDaysPreview() {
+      const preview = document.getElementById("workingDaysPreview");
+      if (preview.hidden) return;
+      const parsed = parseMonthYear(document.getElementById("monthYear").value);
+      if (!parsed) return;
+      const workdays = selectedWorkdays();
+      const first = new Date(Date.UTC(parsed.year, parsed.month - 1, 1));
+      const count = new Date(Date.UTC(parsed.year, parsed.month, 0)).getUTCDate();
+      document.getElementById("workingDaysPreviewTitle").textContent = monthFormatter.format(first);
+      const grid = document.getElementById("workingDaysPreviewDays");
+      grid.replaceChildren();
+      for (let blank = 0; blank < first.getUTCDay(); blank++) {
+        const spacer = document.createElement("span");
+        spacer.setAttribute("aria-hidden", "true");
+        grid.appendChild(spacer);
+      }
+      let working = 0;
+      for (let day = 1; day <= count; day++) {
+        const date = new Date(Date.UTC(parsed.year, parsed.month - 1, day));
+        const isWorking = workdays.includes(date.getUTCDay());
+        if (isWorking) working++;
+        const cell = document.createElement("span");
+        cell.textContent = String(day);
+        cell.className = isWorking ? "is-working" : "is-off";
+        grid.appendChild(cell);
+      }
+      document.getElementById("workingDaysPreviewNote").textContent = working
+        ? `${working} working ${working === 1 ? "day" : "days"} in ${monthFormatter.format(first)}. Highlighted days come from your workweek.`
+        : "No working days selected. Choose your usual working days under Adjust your workweek.";
+    }
+
+    function calculateDays(input) {
+      const absences = input.declaredHolidays + input.leavesApplied + input.btoExemptions;
+      const effectiveWorkingDays = Math.max(0, input.workingDays - absences);
+      const isFixed = Number.isFinite(input.fixedOfficeDays);
+      const rawOfficeDays = isFixed
+        ? Math.min(input.fixedOfficeDays, effectiveWorkingDays)
+        : effectiveWorkingDays * input.attendanceRate;
+      let officeDays = isFixed ? rawOfficeDays : Math.round(rawOfficeDays);
+
+      if (!isFixed && Number.isFinite(input.officeCap)) {
+        officeDays = Math.min(officeDays, input.officeCap);
+      }
+
+      officeDays = Math.max(officeDays, 0);
+      const rawPendingOfficeDays = Math.max(rawOfficeDays - input.officeDone, 0);
+      const pendingOfficeDays = Math.max(officeDays - input.officeDone, 0);
+      const homeDays = Math.max(effectiveWorkingDays - officeDays, 0);
+
+      return {
+        effectiveWorkingDays,
+        officeDays,
+        rawOfficeDays,
+        pendingOfficeDays,
+        rawPendingOfficeDays,
+        homeDays
+      };
+    }
+
+    function calculateExtraLeave(input, target) {
+      if (target < input.officeDone) return null;
+      const availableDays = Math.max(0, calculateDays(input).effectiveWorkingDays - input.officeDone);
+      let high = Math.floor(availableDays * 2 + 1e-9);
+      if (!Number.isSafeInteger(high)) return null;
+      const requirementWithLeave = steps => calculateDays({
+        ...input, leavesApplied: input.leavesApplied + steps / 2
+      }).officeDays;
+      if (requirementWithLeave(high) > target) return null;
+      let low = 0;
+      while (low < high) {
+        const mid = low + Math.floor((high - low) / 2);
+        if (requirementWithLeave(mid) <= target) high = mid;
+        else low = mid + 1;
+      }
+      return low / 2;
+    }
+
+    function readNumber(form, name) {
+      return Number(form.elements[name].value);
+    }
+
+    function validate(input) {
+      const fields = ["workingDays", "declaredHolidays", "leavesApplied", "btoExemptions", "officeDone"];
+      for (const field of fields) {
+        if (!Number.isFinite(input[field])) return `Invalid value for ${field}.`;
+        if (input[field] < 0) return `${field} cannot be negative.`;
+      }
+      if (input.policyKind === "fixed" || Number.isFinite(input.fixedOfficeDays)) {
+        if (!Number.isFinite(input.fixedOfficeDays) || input.fixedOfficeDays < 0) {
+          return "Enter a valid fixed office-day requirement.";
+        }
+      } else {
+        if (!Number.isFinite(input.attendanceRate) || input.attendanceRate < 0 || input.attendanceRate > 1) {
+          return "The attendance rate must be between 0% and 100%.";
+        }
+        if (input.officeCap !== null && input.officeCap !== undefined
+          && (!Number.isFinite(input.officeCap) || input.officeCap < 0)) {
+          return "The monthly cap must be zero or more, or left blank.";
+        }
+      }
+      if (input.workingDays < input.declaredHolidays + input.leavesApplied + input.btoExemptions) {
+        return "Public/regional holidays, planned leave and BTO exemptions cannot exceed working days.";
+      }
+      if (input.officeDone > input.workingDays) return "Work from office done cannot exceed working days.";
+      return "";
+    }
+
+    function remainingWorkingDays(year, month1to12, workdays, today = new Date()) {
+      const monthStart = new Date(year, month1to12 - 1, 1);
+      const monthEnd = new Date(year, month1to12, 0);
+      const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      if (todayStart > monthEnd) return 0;
+      const start = todayStart < monthStart ? monthStart : todayStart;
+      let count = 0;
+      for (let date = new Date(start); date <= monthEnd; date.setDate(date.getDate() + 1)) {
+        if (workdays.includes(date.getDay())) count++;
+      }
+      return count;
+    }
+
+    function updatePace(values) {
+      const block = document.getElementById("paceBlock");
+      const parsed = parseMonthYear(document.getElementById("monthYear").value);
+      const workdays = selectedWorkdays();
+      if (!parsed || !workdays.length) {
+        block.hidden = true;
+        return;
+      }
+      const remaining = remainingWorkingDays(parsed.year, parsed.month, workdays);
+      if (!remaining) {
+        block.hidden = true;
+        return;
+      }
+      const now = new Date();
+      const future = parsed.year > now.getFullYear()
+        || (parsed.year === now.getFullYear() && parsed.month > now.getMonth() + 1);
+      const perWeek = values.pendingOfficeDays / (remaining / workdays.length);
+      const rounded = Math.round(perWeek * 10) / 10;
+      document.getElementById("daysLeftValue").textContent = remaining;
+      document.getElementById("paceValue").textContent = Number.isInteger(rounded)
+        ? rounded : rounded.toFixed(1);
+      let note = future
+        ? `All ${remaining} working ${remaining === 1 ? "day" : "days"} in the month still count.`
+        : `${remaining} working ${remaining === 1 ? "day" : "days"} left, including today.`;
+      if (workdays.length !== 5) note += ` Based on your ${workdays.length}-day workweek.`;
+      if (values.pendingOfficeDays === 0) note = "This month's requirement is already met. " + note;
+      setText(document.getElementById("paceNote"), note);
+      block.hidden = false;
+    }
+
+    function render(values) {
+      document.getElementById("effectiveDays").textContent = values.effectiveWorkingDays;
+      document.getElementById("officeDays").textContent = values.officeDays;
+      document.getElementById("rawOfficeDays").textContent = values.rawOfficeDays.toFixed(1);
+      document.getElementById("pendingOfficeDays").textContent = values.pendingOfficeDays;
+      document.getElementById("rawPendingOfficeDays").textContent = values.rawPendingOfficeDays.toFixed(1);
+      document.getElementById("homeDays").textContent = values.homeDays;
+      document.getElementById("result").hidden = false;
+      updatePace(values);
+    }
+
+    function setText(element, value) {
+      if (element.textContent !== value) element.textContent = value;
+    }
+
+    function setError(message) {
+      setText(document.getElementById("error"), message);
+    }
+
+    const markedDates = new Map();
+    const selectedDates = new Set();
+    let calendarFocusDate = "";
+    const manualDateTotals = { holiday: new Map(), leave: new Map() };
+    let plannerInput = null;
+    let plannerReduction = 1;
+    function clearResults() {
+      setError("");
+      updatePlanner();
+    }
+
+    function renderPlanner() {
+      const slider = document.getElementById("officeTarget");
+      const target = Number(slider.value);
+      const reduction = Number(slider.max) - target;
+      if (Number(slider.max) > 0) plannerReduction = reduction;
+      const extra = calculateExtraLeave(plannerInput, target);
+      document.getElementById("targetValue").textContent = target;
+      slider.setAttribute("aria-valuetext", `${target} office ${target === 1 ? "day" : "days"}`);
+      document.getElementById("plannerNote").textContent = reduction === 0
+        ? "This matches your current requirement."
+        : `${reduction} fewer office ${reduction === 1 ? "day" : "days"} than required.`;
+      document.getElementById("extraLeave").textContent = extra === null
+        ? "Not available" : `${extra} ${extra === 1 ? "day" : "days"}`;
+      document.getElementById("leaveExplanation").textContent = extra === null
+        ? "You can't reach this target with your remaining workdays or these inputs."
+        : "On top of planned leave, in half-day steps. Leave can't replace office days already completed.";
+      const list = document.getElementById("exampleList");
+      list.replaceChildren();
+      for (let fewer = 1; fewer <= Math.min(3, Number(slider.max)); fewer++) {
+        const exampleTarget = Number(slider.max) - fewer;
+        if (exampleTarget === target) continue;
+        const leave = calculateExtraLeave(plannerInput, exampleTarget);
+        const row = document.createElement("li");
+        row.textContent = leave === null
+          ? `${exampleTarget} office days: not available`
+          : `${exampleTarget} office days: ${leave} extra leave ${leave === 1 ? "day" : "days"}`;
+        list.appendChild(row);
+      }
+      document.getElementById("examples").hidden = list.childElementCount === 0;
+    }
+
+    function setupPlanner(input, officeDays) {
+      plannerInput = input;
+      const slider = document.getElementById("officeTarget");
+      slider.max = officeDays;
+      slider.value = Math.max(officeDays - plannerReduction, 0);
+      slider.disabled = officeDays === 0;
+      renderPlanner();
+    }
+
+    function readInputs(form) {
+      const policy = currentPolicy();
+      return {
+        workingDays: readNumber(form, "workingDays"),
+        declaredHolidays: readNumber(form, "declaredHolidays"),
+        leavesApplied: readNumber(form, "leavesApplied"),
+        btoExemptions: readNumber(form, "btoExemptions"),
+        officeDone: readNumber(form, "officeDone"),
+        // ponytail: keep input manual and local; add HR-system integration only if requested.
+        attendanceRate: policy.rate,
+        officeCap: policy.cap,
+        fixedOfficeDays: policy.fixed,
+        policyKind: policy.kind
+      };
+    }
+
+    function updatePlanner() {
+      const form = document.getElementById("calcForm");
+      const input = readInputs(form);
+      const error = !selectedWorkdays().length ? "Select at least one usual working day."
+        : form.checkValidity() ? validate(input) : "Enter valid attendance inputs.";
+      document.getElementById("scheduleError").textContent = selectedWorkdays().length ? "" : error;
+      if (error) {
+        document.getElementById("result").hidden = true;
+        setError(error);
+        plannerInput = null;
+        const slider = document.getElementById("officeTarget");
+        slider.disabled = true;
+        slider.max = 0;
+        slider.value = 0;
+        slider.setAttribute("aria-valuetext", "Not available");
+        document.getElementById("targetValue").textContent = "—";
+        document.getElementById("plannerNote").textContent = error;
+        document.getElementById("extraLeave").textContent = "—";
+        document.getElementById("leaveExplanation").textContent = "";
+        document.getElementById("examples").hidden = true;
+        renderBreaks(input, error);
+        return;
+      }
+      setError("");
+      const values = calculateDays(input);
+      render(values);
+      setupPlanner(input, values.officeDays);
+      renderBreaks(input, "");
+    }
+
+    const dateFormatter = new Intl.DateTimeFormat("en-GB", {
+      weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC"
+    });
+    const weekdayFormatter = new Intl.DateTimeFormat("en", { weekday: "short", timeZone: "UTC" });
+    const monthFormatter = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" });
+    const monthShortFormatter = new Intl.DateTimeFormat("en", { month: "short", timeZone: "UTC" });
+    const dateLabels = {
+      holiday: "Public/regional holiday", "holiday-half": "Half-day public/regional holiday",
+      leave: "Planned leave", "leave-half": "Half-day planned leave"
+    };
+    let calendarMonth = "";
+
+    function setCalendarStatus(message) {
+      setText(document.getElementById("calendarStatus"), message);
+    }
+
+    function kindLabel(kind) {
+      return dateLabels[kind].charAt(0).toLowerCase() + dateLabels[kind].slice(1);
+    }
+
+    function parseDate(value) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+      const date = new Date(`${value}T00:00:00Z`);
+      return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value ? date : null;
+    }
+
+    function dateKey(date) {
+      return date.toISOString().slice(0, 10);
+    }
+
+    function nextDate(date, offset) {
+      return new Date(date.getTime() + offset * 86400000);
+    }
+
+    function formatDate(key) {
+      return dateFormatter.format(parseDate(key));
+    }
+
+    function syncDateTotal(month, type) {
+      if (month !== document.getElementById("monthYear").value) return;
+      const id = type === "holiday" ? "declaredHolidays" : "leavesApplied";
+      document.getElementById(id).value = manualDateTotals[type].get(month) ?? 0;
+    }
+
+    function markAmounts(month) {
+      let holiday = 0;
+      let leave = 0;
+      for (const [date, kind] of markedDates) {
+        if (!date.startsWith(`${month}-`)) continue;
+        const amount = kind.endsWith("-half") ? 0.5 : 1;
+        if (kind.startsWith("holiday")) holiday += amount;
+        else leave += amount;
+      }
+      return { holiday, leave };
+    }
+
+    function renderMarkSummary() {
+      const month = document.getElementById("monthYear").value;
+      const amounts = markAmounts(month);
+      const summary = document.getElementById("markSummary");
+      const text = document.getElementById("markSummaryText");
+      const button = document.getElementById("useMarkedTotals");
+      const holidayTotal = Number(document.getElementById("declaredHolidays").value) || 0;
+      const leaveTotal = Number(document.getElementById("leavesApplied").value) || 0;
+      if (amounts.holiday + amounts.leave === 0) {
+        summary.hidden = true;
+        text.textContent = "";
+        button.hidden = true;
+        return;
+      }
+      const parts = [];
+      if (amounts.holiday) {
+        parts.push(holidayTotal
+          ? `${amounts.holiday} of ${holidayTotal} public/regional holiday ${holidayTotal === 1 ? "day" : "days"} marked`
+          : `${amounts.holiday} public/regional holiday ${amounts.holiday === 1 ? "day" : "days"} marked`);
+      }
+      if (amounts.leave) {
+        parts.push(leaveTotal
+          ? `${amounts.leave} of ${leaveTotal} planned leave ${leaveTotal === 1 ? "day" : "days"} marked`
+          : `${amounts.leave} planned leave ${amounts.leave === 1 ? "day" : "days"} marked`);
+      }
+      const matches = Math.abs(amounts.holiday - holidayTotal) < 1e-9
+        && Math.abs(amounts.leave - leaveTotal) < 1e-9;
+      text.textContent = `${parts.join(" · ")}. ${matches
+        ? "Your totals include these dates."
+        : "Use the button to set your totals from these dates."}`;
+      button.hidden = matches;
+      summary.hidden = false;
+    }
+
+    function shiftMonth(value, offset) {
+      const month = parseMonthYear(value);
+      if (!month) return null;
+      const index = month.year * 12 + month.month - 1 + offset;
+      const year = Math.floor(index / 12);
+      if (year < 100 || year > 9998) return null;
+      return `${String(year).padStart(4, "0")}-${String(index % 12 + 1).padStart(2, "0")}`;
+    }
+
+    function renderCalendar(focusSelection = false) {
+      const first = parseDate(`${calendarMonth}-01`);
+      if (!first) return;
+      const days = document.getElementById("calendarDays");
+      const workdays = selectedWorkdays();
+      const year = first.getUTCFullYear();
+      const month = first.getUTCMonth();
+      const count = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+      setText(document.getElementById("calendarMonth"), monthFormatter.format(first));
+      document.getElementById("previousCalendarMonth").disabled = !shiftMonth(calendarMonth, -1);
+      document.getElementById("nextCalendarMonth").disabled = !shiftMonth(calendarMonth, 1);
+      const selected = [...selectedDates].sort();
+      const selectionLabel = document.getElementById("calendarSelection");
+      if (selected.length === 1) {
+        setText(selectionLabel, `Selected ${formatDate(selected[0])}.`);
+      } else if (selected.length > 1) {
+        const days = selected.map(key => Number(key.slice(8, 10))).join(", ");
+        setText(selectionLabel, `${selected.length} dates selected: ${days} ${monthShortFormatter.format(first)}.`);
+      } else {
+        setText(selectionLabel, "");
+      }
+      document.getElementById("clearSelection").hidden = selected.length === 0;
+      days.replaceChildren();
+      const focusDate = parseDate(calendarFocusDate);
+      let focusKey = focusDate && calendarFocusDate.startsWith(`${calendarMonth}-`) && workdays.includes(focusDate.getUTCDay())
+        ? calendarFocusDate : "";
+      const buttons = new Map();
+      for (let blank = 0; blank < first.getUTCDay(); blank++) {
+        const spacer = document.createElement("span");
+        spacer.setAttribute("aria-hidden", "true");
+        days.appendChild(spacer);
+      }
+      for (let day = 1; day <= count; day++) {
+        const date = new Date(Date.UTC(year, month, day));
+        const key = dateKey(date);
+        const kind = markedDates.get(key);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = String(day);
+        button.className = kind ? `marked marker-${kind.split("-")[0]}` : "";
+        button.disabled = !workdays.includes(date.getUTCDay());
+        if (!focusKey && !button.disabled) focusKey = key;
+        button.tabIndex = !button.disabled && key === focusKey ? 0 : -1;
+        button.setAttribute("aria-pressed", String(selectedDates.has(key)));
+        button.setAttribute("aria-label", `${formatDate(key)}${kind ? `, ${dateLabels[kind]}` : ""}${button.disabled ? ", non-working day" : ""}`);
+        button.addEventListener("keydown", function (event) {
+          const offset = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[event.key];
+          if (typeof offset !== "number") return;
+          event.preventDefault();
+          let next = nextDate(date, offset);
+          while (dateKey(next).startsWith(`${calendarMonth}-`)) {
+            const nextButton = buttons.get(dateKey(next));
+            if (nextButton && !nextButton.disabled) {
+              button.tabIndex = -1;
+              nextButton.tabIndex = 0;
+              calendarFocusDate = dateKey(next);
+              nextButton.focus();
+              break;
+            }
+            next = nextDate(next, offset);
+          }
+        });
+        button.addEventListener("click", function () {
+          document.getElementById("dateError").textContent = "";
+          calendarFocusDate = key;
+          if (kind) {
+            markedDates.delete(key);
+            syncDateTotal(key.slice(0, 7), kind.split("-")[0]);
+            setCalendarStatus(`Removed ${kindLabel(kind)} on ${formatDate(key)}.`);
+            renderDates(true);
+            updatePlanner();
+            return;
+          }
+          if (selectedDates.has(key)) selectedDates.delete(key);
+          else selectedDates.add(key);
+          setCalendarStatus("");
+          renderCalendar(true);
+        });
+        buttons.set(key, button);
+        days.appendChild(button);
+        if (focusSelection && key === focusKey) button.focus();
+      }
+    }
+
+    function findBreaks(month, dates, workdays, availableLeave) {
+      const first = parseDate(`${month}-01`);
+      const monthEnd = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 1));
+      const isOff = date => !workdays.includes(date.getUTCDay())
+        || ["holiday", "leave"].includes(dates.get(dateKey(date)));
+      const suggestions = [];
+
+      for (let day = first; day < monthEnd; day = nextDate(day, 1)) {
+        if (isOff(day) || dates.has(dateKey(day))) continue;
+        const leaveDates = [];
+        let candidate = day;
+        // ponytail: consider at most three new leave days; expand only if longer trips are needed.
+        while (leaveDates.length < 3 && candidate < monthEnd) {
+          while (candidate < monthEnd && isOff(candidate)) candidate = nextDate(candidate, 1);
+          if (candidate >= monthEnd || dates.has(dateKey(candidate))) break;
+          leaveDates.push(dateKey(candidate));
+          if (leaveDates.length > availableLeave) break;
+
+          let start = day;
+          let end = candidate;
+          while (isOff(nextDate(start, -1))) start = nextDate(start, -1);
+          while (isOff(nextDate(end, 1))) end = nextDate(end, 1);
+          const holidays = [];
+          for (let date = start; date <= end; date = nextDate(date, 1)) {
+            if (dates.get(dateKey(date)) === "holiday") holidays.push(dateKey(date));
+          }
+          const daysAway = Math.round((end - start) / 86400000) + 1;
+          if (holidays.length && daysAway >= 3) {
+            suggestions.push({
+              start: dateKey(start), end: dateKey(end), leaveDates: [...leaveDates], holidays, daysAway
+            });
+          }
+          candidate = nextDate(candidate, 1);
+        }
+      }
+      suggestions.sort((a, b) =>
+        b.daysAway - a.daysAway || a.start.localeCompare(b.start)
+      );
+      const byLeaveDays = new Map();
+      for (const suggestion of suggestions) {
+        const leaveDays = suggestion.leaveDates.length;
+        if (!byLeaveDays.has(leaveDays)) byLeaveDays.set(leaveDays, suggestion);
+      }
+      const selected = [...byLeaveDays.values()].sort((a, b) =>
+        a.leaveDates.length - b.leaveDates.length
+      );
+      for (const suggestion of suggestions) {
+        if (selected.length >= 3) break;
+        if (!selected.includes(suggestion)) selected.push(suggestion);
+      }
+      return selected.slice(0, 3);
+    }
+
+    function renderDates(focusSelection = false) {
+      const list = document.getElementById("dateList");
+      list.replaceChildren();
+      const monthMarks = [...markedDates]
+        .filter(([date]) => date.startsWith(`${calendarMonth}-`))
+        .sort(([a], [b]) => a.localeCompare(b));
+      for (const [date, kind] of monthMarks) {
+        const item = document.createElement("li");
+        const text = document.createElement("span");
+        text.textContent = `${formatDate(date)}: ${dateLabels[kind]}`;
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "secondary";
+        remove.textContent = "Remove";
+        remove.setAttribute("aria-label", `Remove ${dateLabels[kind]} on ${formatDate(date)}`);
+        remove.addEventListener("click", function () {
+          const position = monthMarks.findIndex(([value]) => value === date);
+          markedDates.delete(date);
+          syncDateTotal(date.slice(0, 7), kind.split("-")[0]);
+          document.getElementById("dateError").textContent = "";
+          setCalendarStatus(`Removed ${kindLabel(kind)} on ${formatDate(date)}.`);
+          renderDates();
+          updatePlanner();
+          const buttons = list.querySelectorAll("button");
+          (buttons[Math.min(position, buttons.length - 1)] || document.getElementById("addDate")).focus();
+        });
+        item.append(text, remove);
+        list.appendChild(item);
+      }
+      const otherCount = markedDates.size - monthMarks.length;
+      document.getElementById("dateListEmpty").textContent = monthMarks.length
+        ? ""
+        : "No marked dates this month. Select days above, choose a type, then press Mark selected dates.";
+      document.getElementById("dateListNote").textContent = otherCount
+        ? `${otherCount} marked ${otherCount === 1 ? "date is" : "dates are"} in other months. Use the month arrows to view them.`
+        : "";
+      renderMarkSummary();
+      renderCalendar(focusSelection);
+    }
+
+    function renderBreaks(input, error) {
+      const status = document.getElementById("breakStatus");
+      const list = document.getElementById("breakList");
+      list.replaceChildren();
+      const month = document.getElementById("monthYear").value;
+      const parsed = parseMonthYear(month);
+      if (error || !parsed || parsed.year < 100 || parsed.year > 9998) {
+        setText(status, error
+          ? "Break ideas pause until your attendance inputs are valid."
+          : "Select a month between years 0100 and 9998.");
+        return;
+      }
+      const workdays = selectedWorkdays();
+      for (const date of markedDates.keys()) {
+        if (!workdays.includes(parseDate(date).getUTCDay())) {
+          setText(status, "A marked date isn't a workday. Remove it or change your workweek.");
+          return;
+        }
+      }
+      const availableLeave = Math.max(0, calculateDays(input).effectiveWorkingDays - input.officeDone);
+      const suggestions = findBreaks(month, markedDates, workdays, availableLeave);
+      if (!suggestions.length) {
+        if ([...markedDates.keys()].some(date => !date.startsWith(`${month}-`))) {
+          setText(status, `No break ideas for ${month}. Choose the month of a marked date.`);
+        } else {
+          setText(status, [...markedDates.values()].includes("holiday")
+            ? "No break ideas found. Check your public holidays and workweek."
+            : "Mark a public or regional holiday below to find a longer break.");
+        }
+        return;
+      }
+      let message = "Ideas use up to 3 extra leave days. Office and BTO dates aren't tracked; check before applying.";
+      if (countScheduledDays(parsed.year, parsed.month, workdays) !== input.workingDays) {
+        message += " Your workday total differs from your workweek.";
+      }
+      setText(status, message);
+      for (const suggestion of suggestions) {
+        const item = document.createElement("li");
+        const title = document.createElement("strong");
+        const count = suggestion.leaveDates.length;
+        title.textContent = `${suggestion.daysAway} days away · ${count} extra leave ${count === 1 ? "day" : "days"}`;
+        const description = document.createElement("p");
+        description.textContent = `${formatDate(suggestion.start)} – ${formatDate(suggestion.end)}. Take leave: ${suggestion.leaveDates.map(formatDate).join(", ")}.`;
+        const days = document.createElement("div");
+        days.className = "days";
+        if (suggestion.daysAway <= 7) {
+          for (let date = parseDate(suggestion.start); date <= parseDate(suggestion.end); date = nextDate(date, 1)) {
+            const key = dateKey(date);
+            const kind = markedDates.get(key);
+            const newLeave = suggestion.leaveDates.includes(key);
+            const label = newLeave ? "Leave" : kind === "holiday" ? "Holiday"
+              : kind === "leave" ? "Planned" : date.getUTCDay() === 0 || date.getUTCDay() === 6 ? "Weekend" : "Day off";
+            const day = document.createElement("div");
+            day.className = newLeave ? "day leave" : "day";
+            day.setAttribute("aria-label", `${formatDate(key)}: ${label}`);
+            const weekday = document.createElement("span");
+            weekday.textContent = weekdayFormatter.format(date);
+            const number = document.createElement("strong");
+            number.textContent = date.getUTCDate();
+            const dayKind = document.createElement("span");
+            dayKind.textContent = label;
+            day.append(weekday, number, dayKind);
+            days.appendChild(day);
+          }
+        }
+        const holiday = document.createElement("p");
+        holiday.className = "status";
+        holiday.textContent = `Holiday${suggestion.holidays.length === 1 ? "" : "s"}: ${suggestion.holidays.map(formatDate).join(", ")}.`;
+        const preview = document.createElement("button");
+        preview.className = "secondary";
+        preview.type = "button";
+        preview.textContent = "Preview office days";
+        const previewResult = document.createElement("p");
+        previewResult.className = "status";
+        previewResult.setAttribute("aria-live", "polite");
+        preview.addEventListener("click", function () {
+          const current = calculateDays(input).officeDays;
+          const projected = calculateDays({ ...input, leavesApplied: input.leavesApplied + count }).officeDays;
+          previewResult.textContent = `Office days: ${current} → ${projected}. Preview only; no inputs change and no leave is booked.`;
+        });
+        item.append(title, description);
+        if (suggestion.daysAway <= 7) item.appendChild(days);
+        item.append(holiday, preview, previewResult);
+        list.appendChild(item);
+      }
+    }
+
+    document.getElementById("addDate").addEventListener("click", function () {
+      const error = document.getElementById("dateError");
+      if (!selectedDates.size) {
+        error.textContent = "Select at least one date.";
+        return;
+      }
+      if ([...selectedDates].some(value => !selectedWorkdays().includes(parseDate(value).getUTCDay()))) {
+        error.textContent = "A selected date is no longer a working day. Change your schedule or select different dates.";
+        return;
+      }
+      const kind = document.getElementById("markedKind").value;
+      const count = selectedDates.size;
+      for (const value of selectedDates) markedDates.set(value, kind);
+      selectedDates.clear();
+      syncDateTotal(calendarMonth, kind.split("-")[0]);
+      error.textContent = "";
+      renderDates();
+      updatePlanner();
+      setCalendarStatus(`Marked ${count} ${count === 1 ? "date" : "dates"} as ${kindLabel(kind)}.`);
+    });
+
+    document.getElementById("officeTarget").addEventListener("input", renderPlanner);
+    document.getElementById("policyPreset").addEventListener("change", function () {
+      updatePolicyUI();
+      updatePlanner();
+    });
+    for (const id of ["customRate", "customCap", "fixedOfficeDays"]) {
+      document.getElementById(id).addEventListener("input", updatePolicyUI);
+    }
+    let validationTimer = 0;
+    function runValidation() {
+      clearTimeout(validationTimer);
+      validationTimer = 0;
+      const form = document.getElementById("calcForm");
+      const active = document.activeElement;
+      if (active && active.form === form && active.value.trim() === "") return;
+      updatePlanner();
+    }
+    document.getElementById("calcForm").addEventListener("input", function (event) {
+      if (event.target.id === "monthYear") return;
+      clearTimeout(validationTimer);
+      const form = event.currentTarget;
+      const active = document.activeElement;
+      if (!form.checkValidity()) {
+        if (active && active.form === form && active.value.trim() === "") return;
+        validationTimer = setTimeout(runValidation, 450);
+        return;
+      }
+      const error = selectedWorkdays().length ? validate(readInputs(form)) : "";
+      if (error) {
+        validationTimer = setTimeout(runValidation, 450);
+        return;
+      }
+      updatePlanner();
+    });
+    document.getElementById("calcForm").addEventListener("focusout", function (event) {
+      if (event.target.matches("input, select")) runValidation();
+    });
+    document.getElementById("calcForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      setError("");
+
+      const form = event.currentTarget;
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        document.getElementById("result").hidden = true;
+        return;
+      }
+      const input = readInputs(form);
+
+      const error = validate(input);
+      if (error) {
+        document.getElementById("result").hidden = true;
+        setError(error);
+        return;
+      }
+
+      const values = calculateDays(input);
+      render(values);
+      setupPlanner(input, values.officeDays);
+    });
+
+    function demoSelfCheck() {
+      console.assert(countWeekdaysInMonth(2021, 2) === 20, "Expected Feb 2021 weekdays=20");
+      const almostEqual = (a, b, eps = 1e-9) => Math.abs(a - b) < eps;
+
+      const a = calculateDays({
+        workingDays: 23, declaredHolidays: 1, leavesApplied: 2, btoExemptions: 1, officeDone: 4, attendanceRate: 0.6
+      });
+      console.assert(a.effectiveWorkingDays === 19, "Expected effectiveWorkingDays=19");
+      console.assert(a.officeDays === 11, "Expected officeDays=11 for 60%");
+      console.assert(almostEqual(a.rawPendingOfficeDays, 7.4), "Expected rawPendingOfficeDays=7.4");
+      console.assert(a.pendingOfficeDays === 7, "Expected pendingOfficeDays=7");
+      console.assert(a.homeDays === 8, "Expected homeDays=8 for 60%");
+
+      const b = calculateDays({
+        workingDays: 23, declaredHolidays: 1, leavesApplied: 2, btoExemptions: 1, officeDone: 4, attendanceRate: 0.8
+      });
+      console.assert(b.officeDays === 15, "Expected officeDays=15 for 80%");
+      console.assert(b.pendingOfficeDays === 11, "Expected pendingOfficeDays=11");
+      console.assert(b.homeDays === 4, "Expected homeDays=4 for 80%");
+
+      const capped = calculateDays({
+        workingDays: 23, declaredHolidays: 0, leavesApplied: 0, btoExemptions: 0, officeDone: 0, attendanceRate: 0.6, officeCap: 12
+      });
+      console.assert(capped.officeDays === 12, "Expected 60% to be capped at 12 office days");
+
+      const noCap = calculateDays({
+        workingDays: 23, declaredHolidays: 0, leavesApplied: 0, btoExemptions: 0, officeDone: 0, attendanceRate: 0.6, officeCap: null
+      });
+      console.assert(noCap.officeDays === 14, "Expected 60% without a cap to require 14 office days");
+
+      const fixedPolicy = calculateDays({
+        workingDays: 23, declaredHolidays: 0, leavesApplied: 0, btoExemptions: 0, officeDone: 0, attendanceRate: 0, fixedOfficeDays: 10
+      });
+      console.assert(fixedPolicy.officeDays === 10, "Expected a fixed policy to require 10 office days");
+
+      const plannerCase = {
+        workingDays: 23, declaredHolidays: 0, leavesApplied: 0, btoExemptions: 0, officeDone: 0, attendanceRate: 0.6
+      };
+      console.assert(calculateExtraLeave(plannerCase, 11) === 4, "Expected 4 additional leave days for 11 office days");
+      console.assert(calculateExtraLeave(plannerCase, 9) === 7.5, "Expected half-day leave precision");
+      console.assert(calculateExtraLeave({ ...plannerCase, officeDone: 20 }, 1) === null, "Completed office days cannot become leave");
+      console.assert(calculateExtraLeave({ ...plannerCase, officeDone: 8.5 }, 8) === null, "Target cannot be below completed office days");
+      console.assert(calculateExtraLeave({ ...plannerCase, attendanceRate: 0 }, 0) === 0, "No leave needed at 0% attendance");
+
+      const breaks = findBreaks("2027-01", new Map([["2027-01-26", "holiday"]]), [1, 2, 3, 4, 5], 3);
+      console.assert(breaks[0].start === "2027-01-23" && breaks[0].end === "2027-01-26"
+        && breaks[0].leaveDates.join() === "2027-01-25", "Expected four-day Republic Day break");
+    }
+
+    const themeToggle = document.getElementById("themeToggle");
+    const themeStatus = document.getElementById("themeStatus");
+    function renderTheme() {
+      const dark = document.documentElement.dataset.theme === "dark";
+      const label = dark ? "Switch to light mode" : "Switch to dark mode";
+      themeToggle.setAttribute("aria-label", label);
+      themeToggle.title = label;
+      document.getElementById("themeColor").content = dark ? "#101a17" : "#f5f8f6";
+      themeStatus.textContent = themeStorageUnavailable
+        ? "Your theme preference cannot be saved in this browser." : "";
+    }
+    themeToggle.addEventListener("click", function () {
+      const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = theme;
+      try {
+        localStorage.setItem("desk-hours-theme", theme);
+        themeStorageUnavailable = false;
+      } catch (error) {
+        themeStorageUnavailable = true;
+      }
+      renderTheme();
+    });
+    renderTheme();
+
+    const monthYearInput = document.getElementById("monthYear");
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    monthYearInput.value = `${yyyy}-${mm}`;
+    for (const [type, id] of [["holiday", "declaredHolidays"], ["leave", "leavesApplied"]]) {
+      manualDateTotals[type].set(monthYearInput.value, Number(document.getElementById(id).value));
+    }
+    calendarMonth = monthYearInput.value;
+    renderCalendar();
+    updatePolicyUI();
+    setWorkingDaysFromMonth();
+    updatePlanner();
+
+    function applyAttendanceMonth() {
+      const month = parseMonthYear(monthYearInput.value);
+      if (!month || month.year < 100 || month.year > 9998) return;
+      if (calendarMonth !== monthYearInput.value) {
+        const hadSelection = selectedDates.size > 0;
+        selectedDates.clear();
+        calendarFocusDate = "";
+        document.getElementById("dateError").textContent = "";
+        setCalendarStatus(hadSelection ? "Selection cleared because you changed month." : "");
+      }
+      calendarMonth = monthYearInput.value;
+      syncDateTotal(monthYearInput.value, "holiday");
+      syncDateTotal(monthYearInput.value, "leave");
+      renderDates();
+      setWorkingDaysFromMonth();
+      clearResults();
+    }
+    monthYearInput.addEventListener("change", applyAttendanceMonth);
+    for (const [type, id] of [["holiday", "declaredHolidays"], ["leave", "leavesApplied"]]) {
+      document.getElementById(id).addEventListener("input", function () {
+        if (this.value !== "" && Number.isFinite(Number(this.value)) && Number(this.value) >= 0) {
+          manualDateTotals[type].set(monthYearInput.value, Number(this.value));
+        }
+        renderMarkSummary();
+      });
+    }
+    for (const [id, offset] of [["previousCalendarMonth", -1], ["nextCalendarMonth", 1]]) {
+      document.getElementById(id).addEventListener("click", function () {
+        const next = shiftMonth(calendarMonth, offset);
+        if (!next) return;
+        monthYearInput.value = next;
+        document.getElementById("dateError").textContent = "";
+        applyAttendanceMonth();
+      });
+    }
+    document.querySelectorAll('input[name="workday"]').forEach(function (input) {
+      input.addEventListener("change", function () {
+        let removed = 0;
+        for (const date of selectedDates) {
+          if (!selectedWorkdays().includes(parseDate(date).getUTCDay())) {
+            selectedDates.delete(date);
+            removed++;
+          }
+        }
+        renderCalendar();
+        if (removed) setCalendarStatus(`${removed} ${removed === 1 ? "date was" : "dates were"} cleared because your workweek changed.`);
+        else setCalendarStatus("");
+        document.getElementById("dateError").textContent = "";
+        updatePolicyUI();
+        setWorkingDaysFromMonth();
+        clearResults();
+      });
+    });
+    document.getElementById("clearSelection").addEventListener("click", function () {
+      selectedDates.clear();
+      setCalendarStatus("Selection cleared.");
+      renderCalendar(true);
+    });
+    document.getElementById("useMarkedTotals").addEventListener("click", function () {
+      const month = document.getElementById("monthYear").value;
+      const amounts = markAmounts(month);
+      manualDateTotals.holiday.set(month, amounts.holiday);
+      manualDateTotals.leave.set(month, amounts.leave);
+      document.getElementById("declaredHolidays").value = amounts.holiday;
+      document.getElementById("leavesApplied").value = amounts.leave;
+      renderMarkSummary();
+      clearResults();
+      setCalendarStatus("Totals updated from the marked dates in this month.");
+    });
+
+    const workingDaysPreview = document.getElementById("workingDaysPreview");
+    const workingDaysToggle = document.getElementById("workingDaysToggle");
+    function toggleWorkingDaysPreview(open) {
+      workingDaysPreview.hidden = !open;
+      workingDaysPreview.closest(".working-days-cell").classList.toggle("expanded", open);
+      workingDaysToggle.setAttribute("aria-expanded", String(open));
+      workingDaysToggle.setAttribute("aria-label", open
+        ? "Hide working days for this month" : "Show working days for this month");
+      if (open) renderWorkingDaysPreview();
+    }
+    workingDaysToggle.addEventListener("click", function () {
+      toggleWorkingDaysPreview(workingDaysPreview.hidden);
+    });
+    document.getElementById("workingDays").addEventListener("click", function () {
+      if (workingDaysPreview.hidden) toggleWorkingDaysPreview(true);
+    });
+    document.getElementById("workingDays").addEventListener("keydown", function (event) {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      toggleWorkingDaysPreview(workingDaysPreview.hidden);
+    });
+
+    const visitCount = document.getElementById("visitCount");
+    async function updateVisitCount() {
+      const base = "https://abacus.jasoncameron.dev";
+      const namespace = "jiteshpathak-wfo-calculator";
+      const key = "wfo-visits";
+      const canTrack = /^https?:$/.test(location.protocol);
+      if (!canTrack) return;
+      let countVisit = false;
+      try {
+        countVisit = sessionStorage.getItem("wfo-visit-counted") !== "1";
+      } catch (error) {
+        countVisit = false;
+      }
+      try {
+        let response = await fetch(`${base}/${countVisit ? "hit" : "get"}/${namespace}/${key}`, {
+          headers: { Accept: "application/json" }
+        });
+        if (response.status === 404 && !countVisit) {
+          response = await fetch(`${base}/hit/${namespace}/${key}`, { headers: { Accept: "application/json" } });
+          countVisit = true;
+        }
+        if (!response.ok) return;
+        const data = await response.json();
+        const value = Number(data && data.value);
+        if (!Number.isFinite(value)) return;
+        visitCount.textContent = `${value.toLocaleString("en-GB")} ${value === 1 ? "visit" : "visits"} to date`;
+        visitCount.hidden = false;
+        if (countVisit) {
+          try {
+            sessionStorage.setItem("wfo-visit-counted", "1");
+          } catch (error) {
+            // Counting still worked; only the session flag could not be stored.
+          }
+        }
+      } catch (error) {
+        // Offline or blocked by an extension: leave the counter hidden.
+      }
+    }
+    updateVisitCount();
+
+    demoSelfCheck();
+  </script>
+</body>
+</html>

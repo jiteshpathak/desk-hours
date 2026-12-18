@@ -1,0 +1,53 @@
+﻿/* Shared pieces for individual Desk Hours tools. */
+.tool-page { padding-top: clamp(10px, 2vw, 24px); }
+.tool-hero { max-width: 830px; padding: 6px 0 clamp(28px, 4.5vw, 48px); }
+.tool-hero .eyebrow { margin-bottom: 18px; }
+.tool-title {
+  max-width: 15ch;
+  margin: 0 0 20px;
+  font-size: clamp(2.7rem, 5.8vw, 5.2rem);
+  line-height: .97;
+  text-wrap: balance;
+}
+.tool-lede { max-width: 52ch; margin: 0; }
+.sheet {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sheet);
+}
+.block-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.block-num { color: var(--clay); font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; }
+.block-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-weight: 500;
+  font-variation-settings: "SOFT" 55, "WONK" 1;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+}
+.block-head h2 span {
+  margin-left: 7px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.tool-footer-note { margin: 24px 0 0; color: var(--ink-soft); font-size: 13px; }
+
+@media (max-width: 640px) {
+  .tool-title { font-size: clamp(2.45rem, 12vw, 3.7rem); }
+  .sheet { padding: 20px 16px; box-shadow: 4px 4px 0 var(--paper-2); }
+}
