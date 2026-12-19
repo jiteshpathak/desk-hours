@@ -7,7 +7,7 @@
 
   <p><strong>Small tools for the parts of work that feel like homework.</strong></p>
 
-  <p>A small collection of calm, no-signup browser tools for office life — office-day maths, notice-period sums and a place to keep your wins.</p>
+  <p>A small collection of calm, no-signup browser tools for office life - office-day maths, notice-period sums, a brag doc, a today list and a CTC-to-in-hand decoder.</p>
 
   <p>
     <a href="https://jiteshpathak.github.io/wfo-calculator/"><img alt="Open Desk Hours" src="https://img.shields.io/badge/Open%20Desk%20Hours-2d5a43?style=for-the-badge" /></a>
@@ -24,12 +24,14 @@
 | **WFO Calculator** | Count office days without the mental spreadsheet. Company policies, holidays, leave and the odd longer break. | [Open](https://jiteshpathak.github.io/wfo-calculator/wfo/) |
 | **Notice Period Planner** | Work out your last working day, an early-release buyout estimate and the first weekday free. | [Open](https://jiteshpathak.github.io/wfo-calculator/notice-period/) |
 | **Brag Doc Builder** | Keep a private record of work you're proud of, then copy or download a tidy appraisal summary. | [Open](https://jiteshpathak.github.io/wfo-calculator/brag-doc/) |
+| **Todos for Today** | A small today list you can finish, with a one-click standup update. Saved in this browser. | [Open](https://jiteshpathak.github.io/wfo-calculator/todos/) |
+| **CTC to In-Hand Salary Decoder** | Split an Indian CTC offer into Basic, HRA, Special Allowance, employer PF, gratuity and variable pay, then compare monthly bank credit under the New and Old tax regimes. | [Open](https://jiteshpathak.github.io/wfo-calculator/ctc/) |
 
 ## Why you'll like it
 
 - **No sign-up.** Open a tool, use it, close the tab. That's the whole account system.
-- **No uploading.** The maths and your entries stay in this browser. The Notice Planner and Brag Doc keep inputs local; Brag Doc saves entries in your browser's local storage only.
-- **No noise.** Three careful tools, not thirty — with a simple tool switcher so you can move between them quickly.
+- **No uploading.** The maths and your entries stay in this browser. Notice Period, Brag Doc, Todos and CTC Decoder keep inputs local; Brag Doc and Todos save entries in your browser's local storage only.
+- **No noise.** Five careful tools, not thirty - with a simple tool switcher so you can move between them quickly.
 - **Built for Indian IT reality.** The WFO Calculator includes reported policy examples for Capgemini, TCS, Wipro, Infosys, HCLTech, Tech Mahindra and Cognizant, plus custom rules.
 
 ## WFO Calculator
@@ -64,9 +66,17 @@ The notice planner helps with the "when is my last day?" maths: calendar days, M
 
 The brag doc is a small private log for appraisal season. Add wins as they happen, keep them in this browser, and export a grouped Markdown summary when you need it. On a shared computer, clear entries when you're done.
 
+## Todos for Today
+
+A small today list that stays in this browser. Add what matters, tick things off as you go, and copy a tidy standup update when you need one. On a shared computer, clear entries when you're done.
+
+## CTC to In-Hand Salary Decoder
+
+Turn an Indian offer letter into a monthly bank number. Enter annual CTC, variable pay share, Basic and HRA percentages, PF basis and professional tax; the decoder splits out Basic, HRA, Special Allowance, employer PF, gratuity and variable pay, then estimates monthly bank credit under the New and Old tax regimes. Add rent, metro city, 80C and 80D to see how the Old regime changes. It is an estimate using FY 2026-27 rules, not payroll or tax advice.
+
 ## Privacy
 
-No account. Calculations run in your browser and inputs stay local. Brag Doc entries are saved only in this browser's local storage. The hosted site increments a simple global visit counter once per browser tab session.
+No account. Calculations run in your browser and inputs stay local. Brag Doc and Todos entries are saved only in this browser's local storage. The hosted site increments a simple global visit counter once per browser tab session.
 
 <details>
 <summary>Run it locally</summary>

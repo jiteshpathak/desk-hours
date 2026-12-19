@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Decode an Indian CTC offer into Basic, HRA, Special Allowance, employer PF, gratuity and variable pay, then see an estimated monthly bank credit under the New and Old tax regimes. No sign-up; inputs stay in your browser." />
+  <meta name="theme-color" id="themeColor" content="#f3efe3" />
+  <link rel="canonical" href="https://jiteshpathak.github.io/wfo-calculator/ctc/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CTC to In-Hand Salary Decoder · Desk Hours" />
+  <meta property="og:description" content="Turn an Indian offer letter into a monthly number. Compare monthly bank credit under the New and Old tax regimes." />
+  <meta property="og:url" content="https://jiteshpathak.github.io/wfo-calculator/ctc/" />
+  <meta property="og:site_name" content="Desk Hours" />
+  <meta property="og:image" content="https://jiteshpathak.github.io/wfo-calculator/desk-hours-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Desk Hours preview: a calm, paper-toned suite of small workday tools." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CTC to In-Hand Salary Decoder · Desk Hours" />
+  <meta name="twitter:description" content="Turn an Indian offer letter into a monthly number. Compare monthly bank credit under the New and Old tax regimes." />
+  <meta name="twitter:image" content="https://jiteshpathak.github.io/wfo-calculator/desk-hours-og.png" />
+  <meta name="twitter:image:alt" content="Desk Hours preview: a calm, paper-toned suite of small workday tools." />
+  <title>CTC to In-Hand Salary Decoder · Desk Hours</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Karla:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("desk-hours-theme");
+        var preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = stored === "dark" || stored === "light" ? stored : preferred;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/suite.css" />
+  <link rel="stylesheet" href="../assets/tools.css" />
+  <link rel="stylesheet" href="../assets/ctc.css" />
+  <script src="../assets/suite.js" defer></script>
+  <script src="../assets/ctc.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Desk Hours home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M5 23.5h22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M9 23.5a7 7 0 0 1 14 0Z" fill="var(--sun)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M16 8.5v3M8.4 11.4l1.9 2.1M23.6 11.4l-1.9 2.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <span>Desk Hours</span>
+    </a>
+    <div class="header-actions">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+        </svg>
+        <span id="themeToggleText">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tool-nav" aria-label="Tools">
+    <div class="tool-nav-inner">
+      <span class="tool-nav-label">Tools</span>
+      <a href="../wfo/index.html">WFO Calculator</a>
+      <a href="../notice-period/index.html">Notice Period</a>
+      <a href="../brag-doc/index.html">Brag Doc</a>
+      <a href="../todos/index.html">Todos for Today</a>
+      <a href="index.html" aria-current="page">CTC Decoder</a>
+    </div>
+  </nav>
+
+  <main id="main" class="page tool-page">
+    <section class="tool-hero" aria-labelledby="toolTitle">
+      <p class="eyebrow">Desk Hours / Tool 05</p>
+      <h1 id="toolTitle" class="display-title tool-title">What actually lands in your <em>bank?</em></h1>
+      <p class="lede tool-lede">Decode an Indian offer letter into Basic, HRA, Special Allowance, employer PF, gratuity and variable pay, then compare monthly bank credit under the New and Old tax regimes.</p>
+    </section>
+
+    <div class="salary-layout">
+      <form id="salaryForm" class="sheet salary-form" novalidate>
+        <div class="block-head">
+          <span class="block-num" aria-hidden="true">01</span>
+          <h2>The offer</h2>
+        </div>
+        <div id="formError" class="error" role="alert"></div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="annualCtc">Annual CTC (₹)</label>
+            <input id="annualCtc" name="annualCtc" type="number" inputmode="numeric" min="0" step="1000" value="1200000" required aria-describedby="annualCtCHint" />
+            <p class="hint" id="annualCtCHint">Cost to company, including employer PF, gratuity and variable pay.</p>
+          </div>
+          <div class="field">
+            <label for="variablePct">Variable pay (% of CTC)</label>
+            <input id="variablePct" name="variablePct" type="number" inputmode="decimal" min="0" max="80" step="1" value="10" required />
+            <p class="hint">Paid separately; not part of monthly bank credit.</p>
+          </div>
+          <div class="field">
+            <label for="basicPct">Basic (% of fixed pay)</label>
+            <input id="basicPct" name="basicPct" type="number" inputmode="decimal" min="20" max="60" step="1" value="40" required />
+            <p class="hint">Typical offers keep Basic around 40–50% of fixed pay.</p>
+          </div>
+          <div class="field">
+            <label for="hraPct">HRA (% of Basic)</label>
+            <input id="hraPct" name="hraPct" type="number" inputmode="decimal" min="0" max="100" step="1" value="50" required />
+            <p class="hint">Often 50% in metro cities, 40% elsewhere.</p>
+          </div>
+          <div class="field">
+            <label for="pfMode">Employer PF basis</label>
+            <select id="pfMode" name="pfMode">
+              <option value="actual" selected>12% of actual Basic</option>
+              <option value="ceiling">Statutory ceiling (₹15,000)</option>
+            </select>
+            <p class="hint">Employee PF matches the employer share.</p>
+          </div>
+          <div class="field">
+            <label for="professionalTax">Professional tax (monthly)</label>
+            <div class="input-prefix">
+              <span aria-hidden="true">₹</span>
+              <input id="professionalTax" name="professionalTax" type="number" inputmode="numeric" min="0" max="500" step="50" value="200" required />
+            </div>
+            <p class="hint">Varies by state; often ₹200–₹300 a month. Use 0 if none.</p>
+          </div>
+        </div>
+
+        <details class="old-regime-box">
+          <summary>Old-regime details <span>optional</span></summary>
+          <p class="hint">These affect only the Old regime. Leave them at zero to compare with no extra exemptions.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="monthlyRent">Monthly rent paid (₹)</label>
+              <div class="input-prefix">
+                <span aria-hidden="true">₹</span>
+                <input id="monthlyRent" name="monthlyRent" type="number" inputmode="numeric" min="0" step="500" value="0" />
+              </div>
+              <p class="hint">Used for HRA exemption under the Old regime.</p>
+            </div>
+            <div class="field field-check">
+              <label class="check" for="metroCity">
+                <input id="metroCity" name="metroCity" type="checkbox" checked />
+                <span>Metro city for HRA</span>
+              </label>
+              <p class="hint">Delhi, Mumbai, Kolkata or Chennai.</p>
+            </div>
+            <div class="field">
+              <label for="invest80c">80C investments (₹ a year)</label>
+              <input id="invest80c" name="invest80c" type="number" inputmode="numeric" min="0" step="1000" value="0" />
+              <p class="hint">Other than employee PF. PF is added automatically, capped at ₹1.5L together.</p>
+            </div>
+            <div class="field">
+              <label for="invest80d">80D health cover (₹ a year)</label>
+              <input id="invest80d" name="invest80d" type="number" inputmode="numeric" min="0" max="150000" step="1000" value="0" />
+              <p class="hint">Eligible premium for you, family or parents.</p>
+            </div>
+          </div>
+        </details>
+
+        <p class="hint form-footnote">Estimate for resident individuals using FY 2026–27 rules. Not payroll, tax or legal advice.</p>
+      </form>
+
+      <section class="salary-results" aria-label="Salary estimate" aria-live="polite">
+        <div id="emptyResult" class="sheet empty-result">
+          <p class="eyebrow">Waiting for a number</p>
+          <h2>Your monthly bank credit will appear here.</h2>
+          <p>Enter an annual CTC to split the offer and compare the New and Old tax regimes.</p>
+        </div>
+
+        <div id="result" hidden>
+          <div class="result-intro">
+            <p class="eyebrow">Monthly bank credit</p>
+            <h2 id="resultsHeading">Two regimes, one offer.</h2>
+            <p id="resultMeta" class="hint"></p>
+          </div>
+
+          <div class="regime-grid">
+            <article class="regime-card" id="newCard" aria-label="New tax regime estimate">
+              <div class="regime-top">
+                <p class="regime-kicker">New tax regime</p>
+                <span class="regime-badge" id="newBadge" hidden>Leaves more</span>
+              </div>
+              <p class="regime-amount" id="newInHand"></p>
+              <p class="regime-note">per month in your bank</p>
+              <dl class="regime-facts">
+                <div><dt>Annual take-home</dt><dd id="newAnnual"></dd></div>
+                <div><dt>Income tax + cess</dt><dd id="newTax"></dd></div>
+                <div><dt>Employee PF</dt><dd id="newPf"></dd></div>
+                <div><dt>Professional tax</dt><dd id="newPt"></dd></div>
+              </dl>
+            </article>
+
+            <article class="regime-card" id="oldCard" aria-label="Old tax regime estimate">
+              <div class="regime-top">
+                <p class="regime-kicker">Old tax regime</p>
+                <span class="regime-badge" id="oldBadge" hidden>Leaves more</span>
+              </div>
+              <p class="regime-amount" id="oldInHand"></p>
+              <p class="regime-note">per month in your bank</p>
+              <dl class="regime-facts">
+                <div><dt>Annual take-home</dt><dd id="oldAnnual"></dd></div>
+                <div><dt>Income tax + cess</dt><dd id="oldTax"></dd></div>
+                <div><dt>Employee PF</dt><dd id="oldPf"></dd></div>
+                <div><dt>Professional tax</dt><dd id="oldPt"></dd></div>
+              </dl>
+            </article>
+          </div>
+
+          <p class="regime-verdict" id="verdict"></p>
+          <p class="hint verdict-note" id="verdictNote"></p>
+
+          <section class="sheet breakdown-sheet" aria-labelledby="breakdownHeading">
+            <div class="block-head">
+              <span class="block-num" aria-hidden="true">02</span>
+              <h2 id="breakdownHeading">Where the CTC goes</h2>
+            </div>
+            <dl class="breakdown-list" id="annualBreakdown"></dl>
+            <details class="calc-notes">
+              <summary>How this estimate is calculated</summary>
+              <p>Variable pay is set aside first. The rest of CTC covers fixed pay plus employer PF and gratuity. Basic is a share of fixed pay; employer PF (12% of Basic, or 12% of ₹15,000 a month on the ceiling option) and gratuity (Basic × 15/26 for one year) are worked out from Basic, and the gap between Basic + HRA and fixed pay becomes Special Allowance. Monthly bank credit is fixed pay minus employee PF, professional tax and estimated income tax on fixed pay only. Variable pay is shown separately because it is usually paid later and taxed when paid.</p>
+              <p>The New regime uses the FY 2026–27 slabs, a ₹75,000 standard deduction and the section 87A rebate up to ₹12L taxable income. The Old regime uses a ₹50,000 standard deduction, HRA exemption, professional tax, 80C (including employee PF), 80D and the section 87A rebate up to ₹5L taxable income. A 4% health and education cess applies, with surcharge above ₹50L. This ignores other income, ESI, gratuity tax, state-specific professional tax timing and variable-pay tax timing.</p>
+            </details>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">CTC to In-Hand Salary Decoder is part of Desk Hours. Estimates only, not payroll or tax advice. Inputs stay in your browser; only a small visit counter leaves it.</p>
+      <div class="footer-side">
+        <p><a href="https://github.com/jiteshpathak/wfo-calculator" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
+        <a class="coffee-link" href="https://justathanks.com/jiteshpathak/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 8h12v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z" />
+            <path d="M16 9.5h2a2.5 2.5 0 0 1 0 5h-2" />
+            <path d="M6 21h8" />
+          </svg>
+          Buy me a coffee
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <p id="visitCount" class="visit-count" hidden></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
