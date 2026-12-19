@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Generate a WFH request or Out-of-Office message for your team. No sign-up; everything stays in your browser." />
+  <meta name="theme-color" id="themeColor" content="#f3efe3" />
+  <link rel="canonical" href="https://jiteshpathak.github.io/wfo-calculator/wfh/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="WFH Request & OOO Message Generator · Desk Hours" />
+  <meta property="og:description" content="Create a professional WFH request or Out-of-Office message for your team." />
+  <meta property="og:url" content="https://jiteshpathak.github.io/wfo-calculator/wfh/" />
+  <meta property="og:site_name" content="Desk Hours" />
+  <meta property="og:image" content="https://jiteshpathak.github.io/wfo-calculator/desk-hours-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Desk Hours preview: a calm, paper-toned suite of small workday tools." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WFH Request & OOO Message Generator · Desk Hours" />
+  <meta name="twitter:description" content="Create a professional WFH request or Out-of-Office message for your team." />
+  <meta name="twitter:image" content="https://jiteshpathak.github.io/wfo-calculator/desk-hours-og.png" />
+  <meta name="twitter:image:alt" content="Desk Hours preview: a calm, paper-toned suite of small workday tools." />
+  <title>WFH Request & OOO Message Generator · Desk Hours</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Karla:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("desk-hours-theme");
+        var preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = stored === "dark" || stored === "light" ? stored : preferred;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/suite.css" />
+  <link rel="stylesheet" href="../assets/tools.css" />
+  <link rel="stylesheet" href="../assets/wfh.css" />
+  <script src="../assets/suite.js" defer></script>
+  <script src="../assets/wfh.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Desk Hours home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M5 23.5h22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M9 23.5a7 7 0 0 1 14 0Z" fill="var(--sun)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M16 8.5v3M8.4 11.4l1.9 2.1M23.6 11.4l-1.9 2.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <span>Desk Hours</span>
+    </a>
+    <div class="header-actions">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+        </svg>
+        <span id="themeToggleText">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tool-nav" aria-label="Tools">
+    <div class="tool-nav-inner">
+      <span class="tool-nav-label">Tools</span>
+      <a href="../wfo/index.html">WFO Calculator</a>
+      <a href="../notice-period/index.html">Notice Period</a>
+      <a href="../brag-doc/index.html">Brag Doc</a>
+      <a href="../todos/index.html">Todos for Today</a>
+      <a href="index.html" aria-current="page">WFH &amp; OOO</a>
+    </div>
+  </nav>
+
+  <main id="main" class="page tool-page">
+    <section class="tool-hero" aria-labelledby="toolTitle">
+      <p class="eyebrow">Desk Hours / Tool 06</p>
+      <h1 id="toolTitle" class="display-title tool-title">WFH request <em>or</em> Out-of-Office message</h1>
+      <p class="lede tool-lede">Fill in a few details and copy a ready-to-send request or OOO message for your team.</p>
+    </section>
+
+    <div class="wfh-layout">
+      <form id="wfhForm" class="sheet wfh-form" novalidate>
+        <div class="block-head">
+          <span class="block-num" aria-hidden="true">01</span>
+          <h2>Your details</h2>
+        </div>
+        <div id="formError" class="error" role="alert"></div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="wfhCompany">Company</label>
+            <select id="wfhCompany" name="wfhCompany" required aria-describedby="companyHint">
+              <option value="" disabled>Select your company</option>
+              <option value="Capgemini">Capgemini</option>
+              <option value="TCS">TCS</option>
+              <option value="Wipro">Wipro</option>
+              <option value="Infosys">Infosys</option>
+              <option value="HCLTech">HCLTech</option>
+              <option value="Tech Mahindra">Tech Mahindra</option>
+              <option value="Cognizant">Cognizant</option>
+              <option value="Other">Other</option>
+            </select>
+            <p class="hint" id="companyHint">Select your company or choose "Other".</p>
+          </div>
+          <div class="field">
+            <label for="wfhStartDate">WFH/OOO start date</label>
+            <input id="wfhStartDate" name="wfhStartDate" type="date" required aria-describedby="startDateHint" />
+            <p class="hint" id="startDateHint">Today or a future date.</p>
+          </div>
+          <div class="field">
+            <label for="wfhEndDate">WFH/OOO end date (optional)</label>
+            <input id="wfhEndDate" name="wfhEndDate" type="date" aria-describedby="endDateHint" />
+            <p class="hint" id="endDateHint">Leave blank if it's a single day or indefinite.</p>
+          </div>
+          <div class="field">
+            <label for="wfhReason">Brief reason (optional)</label>
+            <textarea id="wfhReason" name="wfhReason" rows="2" aria-describedby="reasonHint"></textarea>
+            <p class="hint" id="reasonHint">E.g. "Doctor's appointment", "Family visit", "Remote work day".</p>
+          </div>
+        </div>
+
+        <p class="hint form-footnote">Your inputs stay in this browser. Nothing is sent or saved.</p>
+      </form>
+
+      <section class="wfh-results" aria-label="Generated message" aria-live="polite">
+        <div id="emptyResult" class="sheet empty-result">
+          <p class="eyebrow">Enter your details above</p>
+          <h2>Your message will appear here.</h2>
+          <p>Fill in the form and click "Copy WFH request" or "Copy OOO message".</p>
+        </div>
+
+        <div id="result" hidden>
+          <h2 id="msgTitle"></h2>
+          <p id="msgBody" class="msg-body"></p>
+
+          <div class="msg-actions">
+            <button class="button" id="copyWfhBtn" aria-label="Copy WFH request to clipboard">
+              Copy WFH request
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" />
+                <path d="M12 2v2l4 4m0-4v2l-4 4m0 6V8l-4-4" />
+              </svg>
+            </button>
+            <button class="button secondary" id="copyOooBtn" aria-label="Copy OOO message to clipboard">
+              Copy OOO message
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" />
+                <path d="M12 2v2l4 4m0-4v2l-4 4m0 6V8l-4-4" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">WFH Request &amp; OOO Message Generator is part of Desk Hours. Generated messages stay in this browser; only a small visit counter leaves it.</p>
+      <div class="footer-side">
+        <p><a href="https://github.com/jiteshpathak/wfo-calculator" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
+        <a class="coffee-link" href="https://justathanks.com/jiteshpathak/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 8h12v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z" />
+            <path d="M16 9.5h2a2.5 2.5 0 0 1 0 5h-2" />
+            <path d="M6 21h8" />
+          </svg>
+          Buy me a coffee
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <p id="visitCount" class="visit-count" hidden></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
