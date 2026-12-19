@@ -180,10 +180,7 @@ input[readonly]::-webkit-outer-spin-button, input[readonly]::-webkit-inner-spin-
 .calendar-wrap { min-width: 0; overflow-x: auto; padding-bottom: 2px; }
 .calendar-weekdays, .calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; min-width: 252px; width: 100%; }
 .calendar-weekdays span { padding: 4px 0; color: var(--ink-soft); font-family: var(--font-mono); font-size: 10px; letter-spacing: .04em; text-align: center; text-transform: uppercase; }
-.day {
-  min-width: 0; aspect-ratio: 1; min-height: 38px; padding: 0; border: 1px solid var(--rule); border-radius: 4px;
-  background: var(--paper-2); color: var(--ink); font: inherit; font-size: 13px; line-height: 1; touch-action: manipulation;
-}
+.day { min-width: 0; aspect-ratio: 1; min-height: 38px; padding: 0; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper-2); color: var(--ink); font: inherit; font-size: 13px; line-height: 1; touch-action: manipulation; }
 .day:hover { border-color: var(--rule-strong); }
 .day.empty { border: 0; background: transparent; pointer-events: none; }
 .day.weekend { background: transparent; color: var(--ink-faint); }
@@ -193,6 +190,17 @@ input[readonly]::-webkit-outer-spin-button, input[readonly]::-webkit-inner-spin-
 :root[data-theme="dark"] .day.holiday { background: #5a4720; border-color: #9a7a32; color: #f6e7bf; }
 :root[data-theme="dark"] .day.leave { background: #244033; border-color: #6f9b82; color: #dcf0e3; }
 :root[data-theme="dark"] .day.holiday.leave { background: linear-gradient(135deg, #5a4720 0 50%, #244033 50% 100%); color: #f3ecd6; }
+.calendar-days button { min-width: 0; aspect-ratio: 1; min-height: 38px; padding: 0; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper-2); color: var(--ink); font: inherit; font-size: 13px; line-height: 1; touch-action: manipulation; }
+.calendar-days button:hover { border-color: var(--rule-strong); }
+.calendar-days button.marked { background: var(--moss-light); color: var(--moss); }
+.calendar-days button.marker-holiday { background: #ecd7a8; border-color: #caa85a; color: #5a4310; }
+.calendar-days button.marker-leave { background: #d7e7d8; border-color: #8fb098; color: #1f4a35; }
+.calendar-days button.marker-half { background: #f3e5ab; border-color: #d4a853; color: #5a4a1f; }
+:root[data-theme="dark"] .calendar-days button.marker-holiday { background: #5a4720; border-color: #9a7a32; color: #f6e7bf; }
+:root[data-theme="dark"] .calendar-days button.marker-leave { background: #244033; border-color: #6f9b82; color: #dcf0e3; }
+:root[data-theme="dark"] .calendar-days button.marker-half { background: #3a2a20; border-color: #5f4a20; color: #e8d5c6; }
+.calendar-days button[aria-pressed="true"] { background: var(--moss); color: var(--paper); border-color: var(--moss); }
+.calendar-days button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .calendar-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
 .calendar-actions button, .dialog-actions button {
   min-height: 42px; padding: 9px 12px; border: 1px solid var(--rule-strong); border-radius: 4px; background: transparent; color: var(--ink);
@@ -201,30 +209,8 @@ input[readonly]::-webkit-outer-spin-button, input[readonly]::-webkit-inner-spin-
 .calendar-actions button:hover, .dialog-actions button:hover { background: var(--paper-2); }
 .calendar-actions .primary { border-color: var(--moss); background: var(--moss); color: #f7f2e6; }
 .calendar-actions .primary:hover { background: var(--moss-deep); border-color: var(--moss-deep); }
-.calendar-hint { margin: 10px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.5; min-height: 1.2em; }
+.calendar-hint { margin: 10px 0 0; color: var(--ink-soft); font-size: 12px; line-line-height: 1.5; min-height: 1.2em; }
 .calendar-hint:empty { min-height: 0; }
-
-.mini-calendar { margin-top: 10px; padding: 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper-2); overflow-x: auto; }
-.mini-calendar-title { margin: 0 0 10px; color: var(--ink); font-size: 13px; font-weight: 600; }
-.mini-calendar-weekdays, .mini-calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; min-width: 252px; width: 100%; }
-.mini-calendar-weekdays span { padding: 2px 0; color: var(--ink-soft); font-family: var(--font-mono); font-size: 10px; text-align: center; text-transform: uppercase; }
-.mini-day { min-width: 0; aspect-ratio: 1; min-height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 4px; background: var(--surface); color: var(--ink-soft); font-size: 12px; line-height: 1; }
-.mini-day.empty { background: transparent; }
-.mini-day.workday { background: var(--moss-light); color: var(--moss); font-weight: 700; }
-.mini-calendar-note { margin-top: 10px; }
-
-/* dialog */
-dialog { border: 1px solid var(--rule-strong); border-radius: 8px; padding: 0; background: var(--surface); color: var(--ink); width: min(560px, calc(100% - 32px)); box-shadow: 8px 8px 0 var(--paper-3); }
-dialog::backdrop { background: rgba(29, 41, 35, .42); }
-.dialog-body { padding: 22px; }
-.dialog-body h2 { margin: 0; font-family: var(--font-display); font-size: 1.7rem; font-weight: 500; letter-spacing: -.02em; }
-.dialog-body p { margin: 8px 0 0; font-size: 14px; }
-.dialog-list { max-height: min(52vh, 420px); overflow: auto; margin-top: 16px; padding-right: 4px; }
-.date-option { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px 0; border-top: 1px solid var(--rule); font-family: var(--font-body); font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink); }
-.date-option input { width: 20px; height: 20px; margin: 2px 0 0; min-height: 0; accent-color: var(--moss); }
-.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
-.dialog-actions .primary { border-color: var(--moss); background: var(--moss); color: #f7f2e6; }
-.dialog-actions .primary:hover { background: var(--moss-deep); }
 
 @media (max-width: 1120px) {
   .app { grid-template-columns: 1fr; }

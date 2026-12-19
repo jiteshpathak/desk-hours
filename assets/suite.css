@@ -329,6 +329,65 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
     transition-duration: .001ms !important;
   }
 }
+
+/* Donation toast - shown once per session after a concrete helpful action */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 14px 18px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  z-index: 9000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+  transition: transform 200ms ease;
+  min-width: 280px;
+  max-width: 90vw;
+  word-wrap: break-word;
+}
+.toast.visible {
+  transform: translateX(-50%) translateY(0);
+}
+.toast-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-right: 10px;
+}
+.toast-content {
+  display: flex;
+  flex-direction: column;
+}
+.toast-message {
+  margin: 0 0 6px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.toast-link {
+  color: var(--focus);
+  text-decoration: underline;
+  margin-top: 4px;
+  display: inline-block;
+}
+.toast-link:hover,
+.toast-link:focus {
+  color: var(--moss);
+}
+
+@media (max-width: 640px) {
+  .toast { bottom: 16px; font-size: 13px; padding: 12px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast { transition: transform 0ms; }
+}
 /* Tool switcher */
 .tool-nav {
   width: 100%;
