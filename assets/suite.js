@@ -80,5 +80,32 @@
       // Offline or blocked: stay quiet and leave the counter hidden.
     }
   }
+  // Donation toast: show once per session after a concrete helpful action.
+  // Triggers are called from individual tools (Brag Doc download, Notice Period
+  // effective calculation, WFO compliance result render, OOO message copy).
+  var donatedThisSession = false;
+  function showDonationToast() {
+    if (donatedThisSession) return;
+    donatedThisSession = true;
+    var toast = document.createElement("div");
+    toast.setAttribute("role", "alert");
+    toast.setAttribute("aria-live", "polite");
+    toast.setAttribute("aria-atomic", "true");
+    toast.className = "toast";
+    toast.innerHTML = [
+      '<div class="toast-icon" aria-hidden="true">&#10095;</div>',
+      '<div class="toast-content">',
+      '<p class="toast-message">If this tool was helpful, consider buying the author a coffee:</p>',
+      '<a class="toast-link" href="https://justathanks.com/jiteshpathak/" target="_blank" rel="noopener noreferrer">Just a thanks</a>',
+      "</div>"
+    ].join("");
+    document.body.appendChild(toast);
+    // auto-remove after 8 seconds
+    setTimeout(function() { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 8000);
+  }
+  // Expose the trigger for use by tool scripts
+  window.deskHours = window.deskHours || {};
+  window.deskHours.showDonationToast = showDonationToast;
   updateVisitCount();
+})();
 })();

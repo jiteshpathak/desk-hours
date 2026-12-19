@@ -494,7 +494,8 @@
     link.click();
     link.remove();
     window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    exportStatus.textContent = "Downloading brag-doc-" + localTodayISO() + ".md.";
+    // Trigger donation toast after a concrete helpful action
+    window.deskHours.showDonationToast();
   });
 
   clearAll.addEventListener("click", function () {

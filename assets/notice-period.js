@@ -283,6 +283,8 @@
           buyoutAmount.textContent = formatINR(estimate);
           buyoutDetail.textContent = shortfallSummary + " × " + formatINR(salary) + " ÷ " + formatNumber(divisor) + ". Estimate only.";
           planLines.push("Buyout estimate: " + formatINR(estimate) + " (" + shortfallSummary + " × " + formatINR(salary) + " ÷ " + formatNumber(divisor) + ").");
+          // Trigger donation toast after effective notice period calculation
+          window.deskHours.showDonationToast();
         } else {
           buyoutAmount.textContent = formatNumber(effective) + " " + effectiveText + " short";
           buyoutAmount.classList.add("is-note");
