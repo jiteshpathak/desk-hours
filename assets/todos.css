@@ -109,7 +109,9 @@
 .todo-check input[type="checkbox"] {
   width: 20px;
   height: 20px;
+  min-height: 0;
   margin: 2px 0 0;
+  padding: 0;
   flex: 0 0 auto;
   accent-color: var(--moss);
   cursor: pointer;
@@ -128,8 +130,10 @@
 }
 .todo-remove {
   flex: 0 0 auto;
+  display: inline-flex;
+  align-items: flex-start;
   min-height: 44px;
-  padding: 8px 0;
+  padding: 0;
   border: 0;
   background: transparent;
   color: var(--ink-soft);
