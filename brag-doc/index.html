@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Keep a private brag doc of work you're proud of, then copy or download a tidy summary for appraisal season. Saved only in your browser; no sign-up." />
+  <meta name="theme-color" id="themeColor" content="#f3efe3" />
+  <link rel="canonical" href="https://jiteshpathak.github.io/wfo-calculator/brag-doc/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Brag Doc Builder · Desk Hours" />
+  <meta property="og:description" content="Keep a small record of work you're proud of. Future-you will need receipts at appraisal time." />
+  <meta property="og:url" content="https://jiteshpathak.github.io/wfo-calculator/brag-doc/" />
+  <meta property="og:site_name" content="Desk Hours" />
+  <meta property="og:image" content="https://jiteshpathak.github.io/wfo-calculator/desk-hours-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Desk Hours — small tools for the working day." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Brag Doc Builder · Desk Hours" />
+  <meta name="twitter:description" content="Keep a small record of work you're proud of. Future-you will need receipts at appraisal time." />
+  <meta name="twitter:image" content="https://jiteshpathak.github.io/wfo-calculator/desk-hours-og.png" />
+  <meta name="twitter:image:alt" content="Desk Hours — small tools for the working day." />
+  <title>Brag Doc Builder · Desk Hours</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Karla:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("desk-hours-theme");
+        var preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = stored === "dark" || stored === "light" ? stored : preferred;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/suite.css" />
+  <link rel="stylesheet" href="../assets/tools.css" />
+  <link rel="stylesheet" href="../assets/brag-doc.css" />
+  <script src="../assets/suite.js" defer></script>
+  <script src="../assets/brag-doc.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Desk Hours home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M5 23.5h22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M9 23.5a7 7 0 0 1 14 0Z" fill="var(--sun)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M16 8.5v3M8.4 11.4l1.9 2.1M23.6 11.4l-1.9 2.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <span>Desk Hours</span>
+    </a>
+    <div class="header-actions">
+      <a class="header-link" href="../index.html">All tools</a>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+        </svg>
+        <span id="themeToggleText">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page tool-page">
+    <section class="tool-hero" aria-labelledby="toolTitle">
+      <p class="eyebrow">Desk Hours / Tool 03</p>
+      <h1 id="toolTitle" class="display-title tool-title">Keep a record of the work you're <em>proud of.</em></h1>
+      <p class="lede tool-lede">A brag doc for appraisal season. Log the small wins while you remember them, then copy a tidy summary when you need receipts.</p>
+    </section>
+
+    <div class="brag-grid">
+      <div>
+        <form id="bragForm" class="sheet brag-form" novalidate>
+          <div class="block-head">
+            <span class="block-num" aria-hidden="true">01</span>
+            <h2>Log a win</h2>
+          </div>
+          <div id="formError" class="error" role="alert"></div>
+
+          <div class="prompt-box">
+            <p class="prompt-label">A nudge, if you need one</p>
+            <p class="prompt-line" id="promptText">What did you finish recently that future-you will be glad to remember?</p>
+            <button id="nextPrompt" class="prompt-next" type="button">Another prompt</button>
+          </div>
+
+          <div class="field">
+            <label for="winText">What did you do?</label>
+            <textarea id="winText" name="winText" maxlength="1000" required placeholder="One or two plain sentences are plenty. For example: rebuilt the onboarding checklist so new joiners stop asking the same three questions."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="winImpact">Impact or proof <span aria-hidden="true">·</span> optional</label>
+            <textarea id="winImpact" name="winImpact" maxlength="600" placeholder="Numbers, outcome, a link or ticket. For example: cut onboarding questions by half; ticket OPS-412."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="winCategory">Kind of win</label>
+              <select id="winCategory" name="winCategory">
+                <option value="delivered">Shipped or delivered</option>
+                <option value="improved">Fixed or improved</option>
+                <option value="helped">Helped someone</option>
+                <option value="learned">Learned something</option>
+                <option value="recognised">Got recognised</option>
+                <option value="other">Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="winDate">When</label>
+              <input id="winDate" name="winDate" type="date" required />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="button" type="submit">Add to brag doc</button>
+            <p id="formStatus" class="status" role="status"></p>
+          </div>
+        </form>
+
+        <section class="privacy-note" aria-labelledby="privacyHeading">
+          <h2 id="privacyHeading">Saved in this browser only</h2>
+          <p>Everything you type stays in this browser's local storage. It is not sent anywhere: no account, no cloud, no sync. Clearing your browser data, or using <strong>Clear all</strong> below, removes it for good.</p>
+          <p>On a shared computer, clear your entries when you're done.</p>
+          <p id="storageWarning" class="error storage-warning" role="alert" hidden>Your browser is blocking local storage, so entries will only last until you close this tab.</p>
+        </section>
+      </div>
+
+      <aside class="sheet brag-summary" aria-labelledby="summaryHeading">
+        <div class="block-head">
+          <span class="block-num" aria-hidden="true">02</span>
+          <h2 id="summaryHeading">Appraisal summary</h2>
+        </div>
+        <p class="summary-meta" id="summaryMeta">Nothing logged yet. Your summary will appear here, grouped by kind of win.</p>
+        <div class="summary-preview" id="summaryPreview"></div>
+        <div class="summary-actions">
+          <button id="copySummary" class="button" type="button" disabled>Copy summary</button>
+          <button id="downloadSummary" class="button secondary" type="button" disabled>Download .md</button>
+          <p id="exportStatus" class="status" role="status"></p>
+        </div>
+        <p class="summary-foot">Generated from your entries in this browser. Check the details before sending it to a manager; add what mattered and leave out what didn't.</p>
+      </aside>
+    </div>
+
+    <section class="log-section" aria-labelledby="logHeading">
+      <div class="log-head">
+        <h2 id="logHeading" tabindex="-1">The log <span id="logCount">0 entries</span></h2>
+        <div class="log-tools">
+          <p id="logStatus" class="status" role="status"></p>
+          <button id="clearAll" class="clear-button" type="button" disabled>Clear all</button>
+        </div>
+      </div>
+      <div id="logList" class="log-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Brag Doc Builder is part of Desk Hours. Entries stay in this browser; only a small visit counter leaves it.</p>
+      <div class="footer-side">
+        <p><a href="https://github.com/jiteshpathak/wfo-calculator" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
+        <a class="coffee-link" href="https://justathanks.com/jiteshpathak/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 8h12v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z" />
+            <path d="M16 9.5h2a2.5 2.5 0 0 1 0 5h-2" />
+            <path d="M6 21h8" />
+          </svg>
+          Buy me a coffee
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <p id="visitCount" class="visit-count" hidden></p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="clearDialog" class="confirm-dialog" aria-labelledby="clearTitle" aria-describedby="clearDesc">
+    <h2 id="clearTitle">Clear every entry?</h2>
+    <p id="clearDesc">This removes all saved entries from this browser. It can't be undone.</p>
+    <p id="clearCount"></p>
+    <div class="dialog-actions">
+      <button id="cancelClear" class="button secondary" type="button">Keep them</button>
+      <button id="confirmClear" class="button danger" type="button">Clear everything</button>
+    </div>
+  </dialog>
+</body>
+</html>
