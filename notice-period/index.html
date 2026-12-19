@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Work out your last working day, buyout estimate and first weekday free with Desk Hours' Notice Period Planner. No sign-up; inputs stay in your browser." />
+  <meta name="theme-color" id="themeColor" content="#f3efe3" />
+  <link rel="canonical" href="https://jiteshpathak.github.io/wfo-calculator/notice-period/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Notice Period Planner · Desk Hours" />
+  <meta property="og:description" content="Your last working day, the buyout if you leave early, and the first morning after. Less guessing, fewer tabs." />
+  <meta property="og:url" content="https://jiteshpathak.github.io/wfo-calculator/notice-period/" />
+  <meta property="og:site_name" content="Desk Hours" />
+  <meta property="og:image" content="https://jiteshpathak.github.io/wfo-calculator/desk-hours-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Desk Hours — small tools for the working day." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Notice Period Planner · Desk Hours" />
+  <meta name="twitter:description" content="Your last working day, the buyout if you leave early, and the first morning after." />
+  <meta name="twitter:image" content="https://jiteshpathak.github.io/wfo-calculator/desk-hours-og.png" />
+  <meta name="twitter:image:alt" content="Desk Hours — small tools for the working day." />
+  <title>Notice Period Planner · Desk Hours</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Karla:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("desk-hours-theme");
+        var preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = stored === "dark" || stored === "light" ? stored : preferred;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/suite.css" />
+  <link rel="stylesheet" href="../assets/tools.css" />
+  <link rel="stylesheet" href="../assets/notice-period.css" />
+  <script src="../assets/suite.js" defer></script>
+  <script src="../assets/notice-period.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Desk Hours home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M5 23.5h22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M9 23.5a7 7 0 0 1 14 0Z" fill="var(--sun)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M16 8.5v3M8.4 11.4l1.9 2.1M23.6 11.4l-1.9 2.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <span>Desk Hours</span>
+    </a>
+    <div class="header-actions">
+      <a class="header-link" href="../index.html">All tools</a>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+        </svg>
+        <span id="themeToggleText">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tool-nav" aria-label="Tools">
+    <div class="tool-nav-inner">
+      <span class="tool-nav-label">Tools</span>
+      <a href="../wfo/index.html">WFO Calculator</a>
+      <a href="index.html" aria-current="page">Notice Period</a>
+      <a href="../brag-doc/index.html">Brag Doc</a>
+    </div>
+  </nav>
+
+  <main id="main" class="page tool-page">
+    <section class="tool-hero" aria-labelledby="toolTitle">
+      <p class="eyebrow">Desk Hours / Tool 02</p>
+      <h1 id="toolTitle" class="display-title tool-title">Notice period, without the <em>guesswork.</em></h1>
+      <p class="lede tool-lede">Work out your last working day, what leaving early might cost, and when real life can start again.</p>
+    </section>
+
+    <div class="planner-grid">
+      <form id="noticeForm" class="sheet notice-form" novalidate>
+        <div id="formError" class="error" role="alert"></div>
+
+        <section class="form-block" aria-labelledby="datesHeading">
+          <div class="block-head">
+            <span class="block-num" aria-hidden="true">01</span>
+            <h2 id="datesHeading">The notice bit</h2>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="startDate">Notice starts on</label>
+              <input id="startDate" name="startDate" type="date" required aria-describedby="startDateHint" />
+              <p class="hint" id="startDateHint">Often the day you send your resignation.</p>
+            </div>
+            <div class="field period-field">
+              <label for="noticeLength">Notice period</label>
+              <div class="input-with-unit">
+                <input id="noticeLength" name="noticeLength" type="number" inputmode="numeric" min="1" max="730" step="1" value="60" required />
+                <select id="noticeUnit" aria-label="Notice period unit">
+                  <option value="calendar-days">calendar days</option>
+                  <option value="working-days">working days (Mon–Fri)</option>
+                  <option value="weeks">weeks</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="period-presets" role="group" aria-label="Common notice periods">
+            <button type="button" class="chip" data-days="30" aria-pressed="false">30 days</button>
+            <button type="button" class="chip" data-days="45" aria-pressed="false">45 days</button>
+            <button type="button" class="chip" data-days="60" aria-pressed="false">60 days</button>
+            <button type="button" class="chip" data-days="90" aria-pressed="false">90 days</button>
+          </div>
+          <label class="check-line" for="includeStart">
+            <input id="includeStart" type="checkbox" />
+            <span>Count the start date as day 1</span>
+          </label>
+          <p class="hint">By default we count from the day after. Public holidays and BTO days aren't tracked, because companies count them differently. Check your policy.</p>
+        </section>
+
+        <section class="form-block" aria-labelledby="earlyHeading">
+          <div class="block-head">
+            <span class="block-num" aria-hidden="true">02</span>
+            <h2 id="earlyHeading">Leaving earlier? <span>optional</span></h2>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="proposedLastDay">Proposed last working day</label>
+              <input id="proposedLastDay" type="date" />
+              <p class="hint">Only if you want to ask for an early release.</p>
+            </div>
+            <div class="field">
+              <label for="leaveAdjust">Leave to set off</label>
+              <div class="input-with-unit single">
+                <input id="leaveAdjust" type="number" min="0" step="0.5" value="0" inputmode="decimal" />
+                <span class="unit" aria-hidden="true">days</span>
+              </div>
+              <p class="hint">Same unit as your notice. Only if your policy allows it.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="monthlySalary">Monthly salary for buyout</label>
+              <div class="input-with-unit single">
+                <span class="unit prefix" aria-hidden="true">₹</span>
+                <input id="monthlySalary" type="number" min="0" step="1000" inputmode="decimal" placeholder="Optional" />
+              </div>
+              <p class="hint">Use the basic or gross figure your policy mentions. Leave blank to skip the money estimate.</p>
+            </div>
+            <div class="field">
+              <label for="divisor">Daily rate divisor</label>
+              <input id="divisor" type="number" min="1" max="366" step="0.5" value="30" inputmode="decimal" />
+              <p class="hint">Often 30 calendar days, sometimes 22 or 26 working days.</p>
+            </div>
+          </div>
+        </section>
+      </form>
+
+      <aside class="summary-sheet" aria-labelledby="summaryHeading">
+        <div class="summary-head">
+          <h2 id="summaryHeading" class="summary-kicker">The short version</h2>
+          <span class="summary-tool-num" aria-hidden="true">02</span>
+        </div>
+        <p class="summary-label">Last working day</p>
+        <p class="summary-big" id="lastDayDate">—</p>
+        <p class="summary-sub" id="lastDayWeekday">Add your notice details to see the date.</p>
+        <dl class="summary-facts">
+          <div>
+            <dt>Notice length</dt>
+            <dd id="noticeSummary">—</dd>
+          </div>
+          <div>
+            <dt>First weekday free</dt>
+            <dd id="firstFree">—</dd>
+          </div>
+          <div>
+            <dt>Days from today</dt>
+            <dd id="daysToGo">—</dd>
+          </div>
+          <div>
+            <dt>Mon–Fri days left</dt>
+            <dd id="workingDaysLeft">—</dd>
+          </div>
+        </dl>
+        <div class="buyout-box" id="buyoutBox" hidden>
+          <p class="summary-label">If you leave on <span id="earlyDateLabel"></span></p>
+          <p class="buyout-amount" id="buyoutAmount">—</p>
+          <p class="summary-sub" id="buyoutDetail"></p>
+        </div>
+        <div class="summary-actions">
+          <button id="copyPlan" class="button summary-copy" type="button">Copy plan</button>
+          <span id="copyStatus" class="status" role="status"></span>
+        </div>
+        <p class="summary-foot">An estimate to help a conversation with HR, not legal or payroll advice. Your company's policy always wins.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Notice Period Planner is part of Desk Hours. Inputs stay in your browser; only a small visit counter leaves it.</p>
+      <div class="footer-side">
+        <p><a href="https://github.com/jiteshpathak/wfo-calculator" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
+        <a class="coffee-link" href="https://justathanks.com/jiteshpathak/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 8h12v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z" />
+            <path d="M16 9.5h2a2.5 2.5 0 0 1 0 5h-2" />
+            <path d="M6 21h8" />
+          </svg>
+          Buy me a coffee
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <p id="visitCount" class="visit-count" hidden></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
