@@ -1,0 +1,164 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A small today list for work. Add what matters, tick it off, and copy a tidy standup update. Saved only in your browser; no sign-up." />
+  <meta name="theme-color" id="themeColor" content="#f3efe3" />
+  <link rel="canonical" href="https://jiteshpathak.github.io/wfo-calculator/todos/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Todos for Today · Desk Hours" />
+  <meta property="og:description" content="A small today list for work. Add what matters, tick it off, and copy a tidy standup update." />
+  <meta property="og:url" content="https://jiteshpathak.github.io/wfo-calculator/todos/" />
+  <meta property="og:site_name" content="Desk Hours" />
+  <meta property="og:image" content="https://jiteshpathak.github.io/wfo-calculator/desk-hours-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Desk Hours — small tools for the working day." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Todos for Today · Desk Hours" />
+  <meta name="twitter:description" content="A small today list for work. Add what matters, tick it off, and copy a tidy standup update." />
+  <meta name="twitter:image" content="https://jiteshpathak.github.io/wfo-calculator/desk-hours-og.png" />
+  <meta name="twitter:image:alt" content="Desk Hours — small tools for the working day." />
+  <title>Todos for Today · Desk Hours</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Karla:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("desk-hours-theme");
+        var preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = stored === "dark" || stored === "light" ? stored : preferred;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/suite.css" />
+  <link rel="stylesheet" href="../assets/tools.css" />
+  <link rel="stylesheet" href="../assets/todos.css" />
+  <script src="../assets/suite.js" defer></script>
+  <script src="../assets/todos.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Desk Hours home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M5 23.5h22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M9 23.5a7 7 0 0 1 14 0Z" fill="var(--sun)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M16 8.5v3M8.4 11.4l1.9 2.1M23.6 11.4l-1.9 2.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <span>Desk Hours</span>
+    </a>
+    <div class="header-actions">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+        </svg>
+        <span id="themeToggleText">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tool-nav" aria-label="Tools">
+    <div class="tool-nav-inner">
+      <span class="tool-nav-label">Tools</span>
+      <a href="../wfo/index.html">WFO Calculator</a>
+      <a href="../notice-period/index.html">Notice Period</a>
+      <a href="../brag-doc/index.html">Brag Doc</a>
+      <a href="index.html" aria-current="page">Todos for Today</a>
+    </div>
+  </nav>
+
+  <main id="main" class="page tool-page">
+    <section class="tool-hero" aria-labelledby="toolTitle">
+      <p class="eyebrow">Desk Hours / Tool 04</p>
+      <h1 id="toolTitle" class="display-title tool-title">A small list for <em>today.</em></h1>
+      <p class="lede tool-lede">Write down what matters, tick it off, and leave with a tidy standup update. Nothing leaves this browser.</p>
+    </section>
+
+    <div class="todo-layout">
+      <section class="sheet todo-sheet" aria-labelledby="todayHeading">
+        <div class="block-head todo-head">
+          <div>
+            <span class="block-num" aria-hidden="true">Today</span>
+            <h2 id="todayHeading">What needs doing</h2>
+          </div>
+          <p class="todo-date" id="todayDate"></p>
+        </div>
+
+        <form id="todoForm" class="todo-form" novalidate>
+          <label class="field-label" for="todoInput">Add a task</label>
+          <div class="todo-input-row">
+            <input id="todoInput" class="todo-input" type="text" maxlength="180" placeholder="e.g. Send the status update" autocomplete="off" />
+            <button class="button" type="submit">Add</button>
+          </div>
+          <p id="formError" class="error" role="alert"></p>
+        </form>
+
+        <div class="todo-progress" aria-label="Progress">
+          <p id="progressText" class="todo-progress-text">0 of 0 done</p>
+          <div class="todo-bar" aria-hidden="true"><span id="progressBar" class="todo-bar-fill"></span></div>
+        </div>
+
+        <ul id="todoList" class="todo-list" aria-label="Today's tasks"></ul>
+        <p id="emptyState" class="empty-state">Nothing on the list yet. Add the one thing that would make today feel handled.</p>
+
+        <div class="todo-actions">
+          <button id="clearDone" class="button button-quiet" type="button">Clear done</button>
+          <button id="clearAll" class="button button-quiet todo-danger" type="button">Clear all</button>
+        </div>
+      </section>
+
+      <aside class="sheet todo-side" aria-labelledby="standupHeading">
+        <div class="block-head">
+          <span class="block-num" aria-hidden="true">Standup</span>
+          <h2 id="standupHeading">A quick update</h2>
+        </div>
+        <p class="summary-meta">Copy a simple summary for your daily standup or end-of-day note. It is made from this list, right here in your browser.</p>
+
+        <div class="standup-preview" id="standupPreview" aria-label="Standup summary preview"></div>
+
+        <div class="export-actions">
+          <button id="copyStandup" class="button" type="button">Copy standup update</button>
+          <p id="exportStatus" class="status" role="status"></p>
+        </div>
+
+        <div class="privacy-note todo-note">
+          <h3>Private by default</h3>
+          <p>Your tasks are saved only in this browser's local storage. No account, no upload, no AI call. Clearing browser data or using <strong>Clear all</strong> removes them.</p>
+          <p id="storageWarning" class="storage-warning" hidden>Could not save to this browser's storage. Your list may disappear when you close this tab.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Todos for Today is part of Desk Hours. Your list stays in this browser; only a small visit counter leaves it.</p>
+      <div class="footer-side">
+        <p><a href="https://github.com/jiteshpathak/wfo-calculator" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
+        <a class="coffee-link" href="https://justathanks.com/jiteshpathak/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 8h12v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z" />
+            <path d="M16 9.5h2a2.5 2.5 0 0 1 0 5h-2" />
+            <path d="M6 21h8" />
+          </svg>
+          Buy me a coffee
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <p id="visitCount" class="visit-count" hidden></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
