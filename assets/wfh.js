@@ -72,9 +72,10 @@
       var leaveSpan = hasRange
         ? startLabel + " – " + endLabel + " (" + dayCount + " " + (dayCount === 1 ? "day" : "days") + ")"
         : startLabel;
+      var iAm = input.leaveType ? "I am on " + input.leaveType + " leave" : "I am";
       return {
         title: "WFH / Leave message",
-        text: "Hi Team, I am " + input.name + " and will be taking leave for " + leaveSpan + reasonPart + "."
+        text: iAm + " and will be taking leave for " + leaveSpan + reasonPart + "."
       };
     }
 
