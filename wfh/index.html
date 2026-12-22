@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Generate a WFH request or Out-of-Office message for your team. No sign-up; everything stays in your browser." />
+  <meta name="description" content="Generate a WFH leave message or an Out-of-Office reply for your team. Two options in one tool. No sign-up; everything stays in your browser." />
   <meta name="theme-color" id="themeColor" content="#f3efe3" />
   <link rel="canonical" href="https://jiteshpathak.github.io/wfo-calculator/wfh/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="WFH Request & OOO Message Generator · Desk Hours" />
-  <meta property="og:description" content="Create a professional WFH request or Out-of-Office message for your team." />
+  <meta property="og:title" content="OOO Generator · Desk Hours" />
+  <meta property="og:description" content="Create a WFH leave message or an Out-of-Office reply in one tool." />
   <meta property="og:url" content="https://jiteshpathak.github.io/wfo-calculator/wfh/" />
   <meta property="og:site_name" content="Desk Hours" />
   <meta property="og:image" content="https://jiteshpathak.github.io/wfo-calculator/desk-hours-og.png" />
@@ -17,11 +17,11 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Desk Hours preview: a calm, paper-toned suite of small workday tools." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="WFH Request & OOO Message Generator · Desk Hours" />
-  <meta name="twitter:description" content="Create a professional WFH request or Out-of-Office message for your team." />
+  <meta name="twitter:title" content="OOO Generator · Desk Hours" />
+  <meta name="twitter:description" content="Create a WFH leave message or an Out-of-Office reply in one tool." />
   <meta name="twitter:image" content="https://jiteshpathak.github.io/wfo-calculator/desk-hours-og.png" />
   <meta name="twitter:image:alt" content="Desk Hours preview: a calm, paper-toned suite of small workday tools." />
-  <title>WFH Request & OOO Message Generator · Desk Hours</title>
+  <title>OOO Generator · Desk Hours</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -82,9 +82,9 @@
 
   <main id="main" class="page tool-page">
     <section class="tool-hero" aria-labelledby="toolTitle">
-      <p class="eyebrow">Desk Hours / Tool 06</p>
-      <h1 id="toolTitle" class="display-title tool-title">WFH request <em>or</em> Out-of-Office message</h1>
-      <p class="lede tool-lede">Fill in a few details and copy a ready-to-send request or OOO message for your team.</p>
+      <p class="eyebrow">Desk Hours / Tool 07</p>
+      <h1 id="toolTitle" class="display-title tool-title">Two messages, <em>one tab.</em></h1>
+      <p class="lede tool-lede">Pick a WFH / leave note or an Out-of-Office reply, add a few details, and copy a ready-to-send message for your team.</p>
     </section>
 
     <div class="wfh-layout">
@@ -97,34 +97,36 @@
 
         <div class="form-grid">
           <div class="field">
-            <label for="wfhCompany">Company</label>
-            <select id="wfhCompany" name="wfhCompany" required aria-describedby="companyHint">
-              <option value="" disabled>Select your company</option>
-              <option value="Capgemini">Capgemini</option>
-              <option value="TCS">TCS</option>
-              <option value="Wipro">Wipro</option>
-              <option value="Infosys">Infosys</option>
-              <option value="HCLTech">HCLTech</option>
-              <option value="Tech Mahindra">Tech Mahindra</option>
-              <option value="Cognizant">Cognizant</option>
-              <option value="Other">Other</option>
+            <label for="msgName">Your name</label>
+            <input id="msgName" name="msgName" type="text" autocomplete="name" placeholder="e.g. Alex" required aria-describedby="nameHint" />
+            <p class="hint" id="nameHint">Used in the greeting: "I am ...".</p>
+          </div>
+          <div class="field">
+            <label for="msgLeaveType">Leave type</label>
+            <select id="msgLeaveType" name="msgLeaveType" aria-describedby="leaveTypeHint">
+              <option value="planned" selected>Planned leave</option>
+              <option value="sick">Sick leave</option>
+              <option value="casual">Casual leave</option>
+              <option value="earned">Earned leave</option>
+              <option value="WFH">Work from home</option>
+              <option value="personal">Personal leave</option>
             </select>
-            <p class="hint" id="companyHint">Select your company or choose "Other".</p>
+            <p class="hint" id="leaveTypeHint">Used in the Out-of-Office reply.</p>
           </div>
           <div class="field">
-            <label for="wfhStartDate">WFH/OOO start date</label>
-            <input id="wfhStartDate" name="wfhStartDate" type="date" required aria-describedby="startDateHint" />
-            <p class="hint" id="startDateHint">Today or a future date.</p>
+            <label for="msgStartDate">Start date</label>
+            <input id="msgStartDate" name="msgStartDate" type="date" required aria-describedby="startDateHint" />
+            <p class="hint" id="startDateHint">First day away or working from home.</p>
           </div>
           <div class="field">
-            <label for="wfhEndDate">WFH/OOO end date (optional)</label>
-            <input id="wfhEndDate" name="wfhEndDate" type="date" aria-describedby="endDateHint" />
-            <p class="hint" id="endDateHint">Leave blank if it's a single day or indefinite.</p>
+            <label for="msgEndDate">End date (optional)</label>
+            <input id="msgEndDate" name="msgEndDate" type="date" aria-describedby="endDateHint" />
+            <p class="hint" id="endDateHint">Leave blank for a single day.</p>
           </div>
-          <div class="field">
-            <label for="wfhReason">Brief reason (optional)</label>
-            <textarea id="wfhReason" name="wfhReason" rows="2" aria-describedby="reasonHint"></textarea>
-            <p class="hint" id="reasonHint">E.g. "Doctor's appointment", "Family visit", "Remote work day".</p>
+          <div class="field field-wide">
+            <label for="msgReason">Brief reason (optional)</label>
+            <textarea id="msgReason" name="msgReason" rows="2" aria-describedby="reasonHint"></textarea>
+            <p class="hint" id="reasonHint">E.g. "Doctor's appointment", "Family visit".</p>
           </div>
         </div>
 
@@ -132,26 +134,33 @@
       </form>
 
       <section class="wfh-results" aria-label="Generated message" aria-live="polite">
+        <fieldset class="mode-picker">
+          <legend>Pick an option</legend>
+          <label class="mode-option">
+            <input type="radio" name="messageMode" value="wfh" />
+            <span class="mode-title">WFH / Leave message</span>
+            <span class="mode-note">For your manager or team</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="messageMode" value="ooo" checked />
+            <span class="mode-title">Out-of-Office reply</span>
+            <span class="mode-note">For anyone who reaches out</span>
+          </label>
+        </fieldset>
+
         <div id="emptyResult" class="sheet empty-result">
           <p class="eyebrow">Enter your details above</p>
           <h2>Your message will appear here.</h2>
-          <p>Fill in the form and click "Copy WFH request" or "Copy OOO message".</p>
+          <p>Add your name and start date, then pick one of the two options above.</p>
         </div>
 
-        <div id="result" hidden>
+        <div id="result" class="sheet result-sheet" hidden>
           <h2 id="msgTitle"></h2>
           <p id="msgBody" class="msg-body"></p>
 
           <div class="msg-actions">
-            <button class="button" id="copyWfhBtn" aria-label="Copy WFH request to clipboard">
-              Copy WFH request
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" />
-                <path d="M12 2v2l4 4m0-4v2l-4 4m0 6V8l-4-4" />
-              </svg>
-            </button>
-            <button class="button secondary" id="copyOooBtn" aria-label="Copy OOO message to clipboard">
-              Copy OOO message
+            <button class="button" id="copyBtn" type="button" aria-label="Copy selected message to clipboard">
+              <span id="copyBtnLabel">Copy message</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" />
                 <path d="M12 2v2l4 4m0-4v2l-4 4m0 6V8l-4-4" />
@@ -165,7 +174,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p class="footer-note">WFH Request &amp; OOO Message Generator is part of Desk Hours. Generated messages stay in this browser; only a small visit counter leaves it.</p>
+      <p class="footer-note">OOO Generator is part of Desk Hours. Generated messages stay in this browser; only a small visit counter leaves it.</p>
       <div class="footer-side">
         <p><a href="https://github.com/jiteshpathak/wfo-calculator" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
         <a class="coffee-link" href="https://justathanks.com/jiteshpathak/" target="_blank" rel="noopener noreferrer">
