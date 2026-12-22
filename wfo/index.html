@@ -194,10 +194,6 @@
               </div>
             </div>
           </div>
-          <div class="calc-actions">
-            <button type="submit" class="button calculate-button">Calculate <span aria-hidden="true">→</span></button>
-            <p class="status calc-actions-note">Results update as you type; Calculate jumps to your days left.</p>
-          </div>
         </form>
         <div id="error" class="error" role="alert"></div>
         <div id="result" class="result" hidden>
@@ -214,7 +210,7 @@
             <div class="metric"><div class="info-heading"><div class="metric-title">Required office days</div></div><div class="metric-value" id="officeDays"></div></div>
             <div class="metric"><div class="info-heading"><div class="metric-title">Still to attend</div></div><div class="metric-value" id="pendingOfficeDays"></div></div>
           </div>
-          <div class="pace" id="paceBlock" tabindex="-1" hidden>
+          <div class="pace" id="paceBlock" hidden>
             <div class="pace-figures">
               <div>
                 <div class="metric-title">Working days left</div>
@@ -283,39 +279,33 @@
             <div class="dates">
               <p class="status">Marked dates are a planning aid and reset when you reload the page.</p>
               <div class="calendar-header">
-                <button id="previousCalendarMonth" class="button secondary month-nav" type="button" aria-label="Previous calendar month">&#8249;</button>
+                <button id="previousCalendarMonth" class="secondary month-nav" type="button" aria-label="Previous calendar month">&#8249;</button>
                 <strong id="calendarMonth" aria-live="polite"></strong>
-                <button id="nextCalendarMonth" class="button secondary month-nav" type="button" aria-label="Next calendar month">&#8250;</button>
+                <button id="nextCalendarMonth" class="secondary month-nav" type="button" aria-label="Next calendar month">&#8250;</button>
               </div>
               <div class="calendar-weekdays" aria-hidden="true">
                 <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
               </div>
               <div id="calendarDays" class="calendar-days" role="group" aria-label="Choose dates" aria-describedby="calendarHelp"></div>
-              <div class="calendar-legend">
-                <span class="legend-item"><span class="legend-swatch legend-holiday" aria-hidden="true"></span>Public/regional holiday</span>
-                <span class="legend-item"><span class="legend-swatch legend-leave" aria-hidden="true"></span>Planned leave</span>
-                <span class="legend-item"><span class="legend-swatch legend-office" aria-hidden="true"></span>Days worked</span>
-                <span class="legend-item"><span class="legend-swatch legend-selected" aria-hidden="true"></span>Selected</span>
-              </div>
+              <div class="calendar-legend"><span>Public/regional holiday</span><span class="marker-leave">Planned leave</span><span class="marker-selected">Selected</span></div>
               <div class="calendar-selection-row">
                 <p id="calendarSelection" class="status" aria-live="polite"></p>
-                <button id="clearSelection" class="button secondary clear-selection" type="button" hidden>Clear selection</button>
+                <button id="clearSelection" class="clear-selection" type="button" hidden>Clear selection</button>
               </div>
               <p id="calendarStatus" class="status" role="status"></p>
-              <p id="calendarHelp" class="status">Click a start date and an end date to select the whole span. Click a marked date to remove it. Use arrow keys, then Enter or Space (Shift + Enter for a span). Selections clear when you change month.</p>
+              <p id="calendarHelp" class="status">Select dates, then mark them together. Click a marked date to remove it. Use arrow keys, then Enter or Space. Selections clear when you change month.</p>
               <label for="markedKind">What are these days?</label>
               <select id="markedKind">
                 <option value="holiday">Public/regional holiday</option>
                 <option value="holiday-half">Half-day public/regional holiday</option>
                 <option value="leave">Planned leave</option>
                 <option value="leave-half">Half-day planned leave</option>
-                <option value="office">Days worked (in office)</option>
               </select>
-              <button id="addDate" class="button" type="button">Mark selected dates</button>
+              <button id="addDate" class="secondary" type="button">Mark selected dates</button>
               <div id="dateError" class="error" role="alert"></div>
               <div id="markSummary" class="mark-summary" hidden>
                 <p id="markSummaryText" class="status"></p>
-                <button id="useMarkedTotals" class="button secondary" type="button" hidden>Use marked dates</button>
+                <button id="useMarkedTotals" class="secondary" type="button" hidden>Use marked dates</button>
               </div>
               <p id="dateListEmpty" class="status date-list-empty"></p>
               <ul id="dateList" class="date-list" aria-label="Marked dates this month"></ul>
@@ -717,9 +707,8 @@
 
     const markedDates = new Map();
     const selectedDates = new Set();
-    let rangeAnchor = "";
     let calendarFocusDate = "";
-    const manualDateTotals = { holiday: new Map(), leave: new Map(), office: new Map() };
+    const manualDateTotals = { holiday: new Map(), leave: new Map() };
     let plannerInput = null;
     let plannerReduction = 1;
     function clearResults() {
@@ -821,8 +810,7 @@
     const monthShortFormatter = new Intl.DateTimeFormat("en", { month: "short", timeZone: "UTC" });
     const dateLabels = {
       holiday: "Public/regional holiday", "holiday-half": "Half-day public/regional holiday",
-      leave: "Planned leave", "leave-half": "Half-day planned leave",
-      office: "Days worked (in office)"
+      leave: "Planned leave", "leave-half": "Half-day planned leave"
     };
     let calendarMonth = "";
 
@@ -852,28 +840,22 @@
       return dateFormatter.format(parseDate(key));
     }
 
-    function syncDateTotal(month, type, fromMarks = false) {
+    function syncDateTotal(month, type) {
       if (month !== document.getElementById("monthYear").value) return;
-      const id = type === "holiday" ? "declaredHolidays" : type === "office" ? "officeDone" : "leavesApplied";
-      const value = fromMarks
-        ? (markAmounts(month)[type] ?? 0)
-        : (manualDateTotals[type].get(month) ?? markAmounts(month)[type] ?? 0);
-      document.getElementById(id).value = value;
-      if (fromMarks) manualDateTotals[type].set(month, value);
+      const id = type === "holiday" ? "declaredHolidays" : "leavesApplied";
+      document.getElementById(id).value = manualDateTotals[type].get(month) ?? 0;
     }
 
     function markAmounts(month) {
       let holiday = 0;
       let leave = 0;
-      let office = 0;
       for (const [date, kind] of markedDates) {
         if (!date.startsWith(`${month}-`)) continue;
         const amount = kind.endsWith("-half") ? 0.5 : 1;
         if (kind.startsWith("holiday")) holiday += amount;
-        else if (kind.startsWith("leave")) leave += amount;
-        else if (kind === "office") office += amount;
+        else leave += amount;
       }
-      return { holiday, leave, office };
+      return { holiday, leave };
     }
 
     function renderMarkSummary() {
@@ -884,8 +866,7 @@
       const button = document.getElementById("useMarkedTotals");
       const holidayTotal = Number(document.getElementById("declaredHolidays").value) || 0;
       const leaveTotal = Number(document.getElementById("leavesApplied").value) || 0;
-      const officeTotal = Number(document.getElementById("officeDone").value) || 0;
-      if (amounts.holiday + amounts.leave + amounts.office === 0) {
+      if (amounts.holiday + amounts.leave === 0) {
         summary.hidden = true;
         text.textContent = "";
         button.hidden = true;
@@ -893,20 +874,20 @@
       }
       const parts = [];
       if (amounts.holiday) {
-        parts.push(`${amounts.holiday} public/regional holiday ${amounts.holiday === 1 ? "day" : "days"} marked`);
+        parts.push(holidayTotal
+          ? `${amounts.holiday} of ${holidayTotal} public/regional holiday ${holidayTotal === 1 ? "day" : "days"} marked`
+          : `${amounts.holiday} public/regional holiday ${amounts.holiday === 1 ? "day" : "days"} marked`);
       }
       if (amounts.leave) {
-        parts.push(`${amounts.leave} planned leave ${amounts.leave === 1 ? "day" : "days"} marked`);
-      }
-      if (amounts.office) {
-        parts.push(`${amounts.office} day${amounts.office === 1 ? "" : "s"} worked marked`);
+        parts.push(leaveTotal
+          ? `${amounts.leave} of ${leaveTotal} planned leave ${leaveTotal === 1 ? "day" : "days"} marked`
+          : `${amounts.leave} planned leave ${amounts.leave === 1 ? "day" : "days"} marked`);
       }
       const matches = Math.abs(amounts.holiday - holidayTotal) < 1e-9
-        && Math.abs(amounts.leave - leaveTotal) < 1e-9
-        && Math.abs(amounts.office - officeTotal) < 1e-9;
+        && Math.abs(amounts.leave - leaveTotal) < 1e-9;
       text.textContent = `${parts.join(" · ")}. ${matches
-        ? "Your calculator inputs include these dates."
-        : "Your inputs differ from the marked dates."}`;
+        ? "Your totals include these dates."
+        : "Use the button to set your totals from these dates."}`;
       button.hidden = matches;
       summary.hidden = false;
     }
@@ -982,50 +963,19 @@
             next = nextDate(next, offset);
           }
         });
-        button.addEventListener("click", function (event) {
+        button.addEventListener("click", function () {
           document.getElementById("dateError").textContent = "";
           calendarFocusDate = key;
           if (kind) {
             markedDates.delete(key);
-            syncDateTotal(key.slice(0, 7), kind.split("-")[0], true);
-            setCalendarStatus(`Removed ${kindLabel(kind)} on ${formatDate(key)}. Calculator inputs updated.`);
+            syncDateTotal(key.slice(0, 7), kind.split("-")[0]);
+            setCalendarStatus(`Removed ${kindLabel(kind)} on ${formatDate(key)}.`);
             renderDates(true);
             updatePlanner();
             return;
           }
-          const spanFrom = event.shiftKey || rangeAnchor ? rangeAnchor : "";
-          if (spanFrom && spanFrom !== key && spanFrom.startsWith(`${calendarMonth}-`)) {
-            const anchorTime = parseDate(spanFrom).getTime();
-            const endTime = parseDate(key).getTime();
-            const first = Math.min(anchorTime, endTime);
-            const last = Math.max(anchorTime, endTime);
-            selectedDates.clear();
-            let skipped = 0;
-            for (let time = first; time <= last; time += 86400000) {
-              const spanDate = new Date(time);
-              const spanKey = dateKey(spanDate);
-              if (!workdays.includes(spanDate.getUTCDay()) || markedDates.has(spanKey)) {
-                skipped++;
-                continue;
-              }
-              selectedDates.add(spanKey);
-            }
-            rangeAnchor = "";
-            const count = selectedDates.size;
-            setCalendarStatus(count
-              ? `Selected ${count} ${count === 1 ? "date" : "dates"}${skipped ? ` (${skipped} non-working or already marked ${skipped === 1 ? "day" : "days"} skipped)` : ""}.`
-              : "No selectable working days in that span.");
-            renderCalendar(true);
-            return;
-          }
-          if (rangeAnchor === key && selectedDates.size === 1) {
-            selectedDates.delete(key);
-            rangeAnchor = "";
-          } else {
-            selectedDates.clear();
-            selectedDates.add(key);
-            rangeAnchor = key;
-          }
+          if (selectedDates.has(key)) selectedDates.delete(key);
+          else selectedDates.add(key);
           setCalendarStatus("");
           renderCalendar(true);
         });
@@ -1100,15 +1050,15 @@
         text.textContent = `${formatDate(date)}: ${dateLabels[kind]}`;
         const remove = document.createElement("button");
         remove.type = "button";
-        remove.className = "button secondary";
+        remove.className = "secondary";
         remove.textContent = "Remove";
         remove.setAttribute("aria-label", `Remove ${dateLabels[kind]} on ${formatDate(date)}`);
         remove.addEventListener("click", function () {
           const position = monthMarks.findIndex(([value]) => value === date);
           markedDates.delete(date);
-          syncDateTotal(date.slice(0, 7), kind.split("-")[0], true);
+          syncDateTotal(date.slice(0, 7), kind.split("-")[0]);
           document.getElementById("dateError").textContent = "";
-          setCalendarStatus(`Removed ${kindLabel(kind)} on ${formatDate(date)}. Calculator inputs updated.`);
+          setCalendarStatus(`Removed ${kindLabel(kind)} on ${formatDate(date)}.`);
           renderDates();
           updatePlanner();
           const buttons = list.querySelectorAll("button");
@@ -1120,7 +1070,7 @@
       const otherCount = markedDates.size - monthMarks.length;
       document.getElementById("dateListEmpty").textContent = monthMarks.length
         ? ""
-        : "No marked dates this month. Click two dates to select a span, choose a type, then press Mark selected dates. Totals transfer automatically.";
+        : "No marked dates this month. Select days above, choose a type, then press Mark selected dates.";
       document.getElementById("dateListNote").textContent = otherCount
         ? `${otherCount} marked ${otherCount === 1 ? "date is" : "dates are"} in other months. Use the month arrows to view them.`
         : "";
@@ -1197,7 +1147,7 @@
         holiday.className = "status";
         holiday.textContent = `Holiday${suggestion.holidays.length === 1 ? "" : "s"}: ${suggestion.holidays.map(formatDate).join(", ")}.`;
         const preview = document.createElement("button");
-        preview.className = "button secondary";
+        preview.className = "secondary";
         preview.type = "button";
         preview.textContent = "Preview office days";
         const previewResult = document.createElement("p");
@@ -1226,25 +1176,14 @@
         return;
       }
       const kind = document.getElementById("markedKind").value;
-      let count = 0;
-      let skipped = 0;
-      for (const value of selectedDates) {
-        if (markedDates.has(value)) {
-          skipped++;
-          continue;
-        }
-        markedDates.set(value, kind);
-        count++;
-      }
+      const count = selectedDates.size;
+      for (const value of selectedDates) markedDates.set(value, kind);
       selectedDates.clear();
-      rangeAnchor = "";
-      if (count) syncDateTotal(calendarMonth, kind.split("-")[0], true);
+      syncDateTotal(calendarMonth, kind.split("-")[0]);
       error.textContent = "";
       renderDates();
       updatePlanner();
-      setCalendarStatus(count
-        ? `Marked ${count} ${count === 1 ? "date" : "dates"} as ${kindLabel(kind)}. Calculator inputs updated${skipped ? ` (${skipped} already marked ${skipped === 1 ? "date" : "dates"} skipped)` : ""}.`
-        : "All selected dates were already marked.");
+      setCalendarStatus(`Marked ${count} ${count === 1 ? "date" : "dates"} as ${kindLabel(kind)}.`);
     });
 
     document.getElementById("officeTarget").addEventListener("input", renderPlanner);
@@ -1306,10 +1245,6 @@
       const values = calculateDays(input);
       render(values);
       setupPlanner(input, values.officeDays);
-      const paceBlock = document.getElementById("paceBlock");
-      const target = paceBlock.hidden ? document.getElementById("result") : paceBlock;
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
     });
 
     function demoSelfCheck() {
@@ -1366,7 +1301,7 @@
     const yyyy = now.getFullYear();
     const mm = String(now.getMonth() + 1).padStart(2, "0");
     monthYearInput.value = `${yyyy}-${mm}`;
-    for (const [type, id] of [["holiday", "declaredHolidays"], ["leave", "leavesApplied"], ["office", "officeDone"]]) {
+    for (const [type, id] of [["holiday", "declaredHolidays"], ["leave", "leavesApplied"]]) {
       manualDateTotals[type].set(monthYearInput.value, Number(document.getElementById(id).value));
     }
     calendarMonth = monthYearInput.value;
@@ -1381,7 +1316,6 @@
       if (calendarMonth !== monthYearInput.value) {
         const hadSelection = selectedDates.size > 0;
         selectedDates.clear();
-        rangeAnchor = "";
         calendarFocusDate = "";
         document.getElementById("dateError").textContent = "";
         setCalendarStatus(hadSelection ? "Selection cleared because you changed month." : "");
@@ -1389,7 +1323,6 @@
       calendarMonth = monthYearInput.value;
       syncDateTotal(monthYearInput.value, "holiday");
       syncDateTotal(monthYearInput.value, "leave");
-      syncDateTotal(monthYearInput.value, "office");
       renderDates();
       setWorkingDaysFromMonth();
       clearResults();
@@ -1414,7 +1347,6 @@
     }
     document.querySelectorAll('input[name="workday"]').forEach(function (input) {
       input.addEventListener("change", function () {
-        rangeAnchor = "";
         let removed = 0;
         for (const date of selectedDates) {
           if (!selectedWorkdays().includes(parseDate(date).getUTCDay())) {
@@ -1433,17 +1365,16 @@
     });
     document.getElementById("clearSelection").addEventListener("click", function () {
       selectedDates.clear();
-      rangeAnchor = "";
       setCalendarStatus("Selection cleared.");
       renderCalendar(true);
     });
     document.getElementById("useMarkedTotals").addEventListener("click", function () {
       const month = document.getElementById("monthYear").value;
       const amounts = markAmounts(month);
-      for (const [type, id] of [["holiday", "declaredHolidays"], ["leave", "leavesApplied"], ["office", "officeDone"]]) {
-        manualDateTotals[type].set(month, amounts[type]);
-        document.getElementById(id).value = amounts[type];
-      }
+      manualDateTotals.holiday.set(month, amounts.holiday);
+      manualDateTotals.leave.set(month, amounts.leave);
+      document.getElementById("declaredHolidays").value = amounts.holiday;
+      document.getElementById("leavesApplied").value = amounts.leave;
       renderMarkSummary();
       clearResults();
       setCalendarStatus("Totals updated from the marked dates in this month.");
