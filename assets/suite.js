@@ -17,6 +17,7 @@
     var action = dark ? "Switch to light mode" : "Switch to dark mode";
     if (themeButton) {
       themeButton.setAttribute("aria-label", action);
+      themeButton.setAttribute("aria-pressed", String(dark));
       themeButton.title = action;
       var label = document.getElementById("themeToggleText");
       if (label) label.textContent = dark ? "Light mode" : "Dark mode";
@@ -107,5 +108,4 @@
   window.deskHours = window.deskHours || {};
   window.deskHours.showDonationToast = showDonationToast;
   updateVisitCount();
-})();
 })();
