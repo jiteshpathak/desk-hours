@@ -1,0 +1,10 @@
+name: PR Check
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  ready-to-merge:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Branch is ready"

@@ -5,129 +5,161 @@
   var formError = document.getElementById("formError");
   var emptyResult = document.getElementById("emptyResult");
   var result = document.getElementById("result");
-  var copyWfhBtn = document.getElementById("copyWfhBtn");
-  var copyOooBtn = document.getElementById("copyOooBtn");
+  var copyBtn = document.getElementById("copyBtn");
+  var copyBtnLabel = document.getElementById("copyBtnLabel");
+  var modeInputs = Array.prototype.slice.call(document.querySelectorAll('input[name="messageMode"]'));
 
-  var inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+  var DAY_MS = 86400000;
+  var dateFormatter = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
+  var fullDateFormatter = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
-  function setText(id, value) {
-    var node = document.getElementById(id);
-    if (node && node.textContent !== value) node.textContent = value;
+  function parseDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || "")) return null;
+    var parts = value.split("-");
+    var date = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+    if (
+      date.getUTCFullYear() !== Number(parts[0]) ||
+      date.getUTCMonth() !== Number(parts[1]) - 1 ||
+      date.getUTCDate() !== Number(parts[2])
+    ) return null;
+    return date;
   }
 
-  function copyToClipboard(text) {
-    if (!text || text.trim() === "") return false;
-    navigator.clipboard.writeText(text).then(function() {
-      // toast already triggered by the caller (donation toast)
-      return true;
-    }).catch(function() {
-      // fallback for older browsers
-      var textarea = document.createElement("textarea");
-      textarea.value = text;
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand("copy");
-      } catch (ex) {
-        return false;
-      }
-      document.body.removeChild(textarea);
-      return true;
-    });
+  function formatDate(date, includeYear) {
+    return (includeYear ? fullDateFormatter : dateFormatter).format(date);
   }
 
-  function generateMessages(input) {
-    var company = input.company || "your company";
-    var start = input.startDate ? new Date(input.startDate) : new Date();
-    var end = input.endDate ? new Date(input.endDate) : null;
-    var reason = input.reason || "";
-    var reasonPart = "";
-    if (reason) {
-      reasonPart = " — " + reason;
-    }
-    var dateRange = "";
-    if (end && end >= start) {
-      var sMonth = start.toLocaleString("default", { month: "short" });
-      var sDay = start.getDate();
-      var eMonth = end.toLocaleString("default", { month: "short" });
-      var eDay = end.getDate();
-      dateRange = "from " + sMonth + " " + sDay + " to " + eMonth + " " + eDay;
-    } else {
-      dateRange = start.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
-    }
-
-    // WFH request message
-    var wfhRequest = "Hi team,\n\nI'd like to request to work from home " + dateRange + reasonPart + ".\n\nPlease let me know if this is okay.\n\nThanks,\n[Your Name]";
-
-    // OOO message
-    var oooStart = start.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
-    var oooEnd = end && end >= start ? end.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "the day after";
-    var oooMessage = "Hi team,\n\nI'll be out of the office " + dateRange + reasonPart + ".\n\nI'll have limited access to email and will respond when I'm back.\n\nBest,\n[Your Name]";
-
-    return { wfhRequest: wfhRequest, oooMessage: oooMessage };
+  function selectedMode() {
+    var checked = modeInputs.find(function (input) { return input.checked; });
+    return checked ? checked.value : "ooo";
   }
 
   function readInputs() {
     return {
-      company: document.getElementById("wfhCompany").value,
-      startDate: document.getElementById("wfhStartDate").value,
-      endDate: document.getElementById("wfhEndDate").value,
-      reason: document.getElementById("wfhReason").value
+      name: document.getElementById("msgName").value.trim(),
+      leaveType: document.getElementById("msgLeaveType").value.trim() || "planned",
+      startDate: document.getElementById("msgStartDate").value,
+      endDate: document.getElementById("msgEndDate").value,
+      reason: document.getElementById("msgReason").value.trim(),
+      mode: selectedMode()
     };
   }
 
   function validate(input) {
-    if (!input.startDate) return "Enter a start date.";
-    if (!input.company) return "Select your company.";
+    var start = parseDate(input.startDate);
+    if (!input.name) return "Enter your name.";
+    if (!start) return "Enter a valid start date.";
+    if (input.endDate) {
+      var end = parseDate(input.endDate);
+      if (!end) return "Enter a valid end date.";
+      if (end.getTime() < start.getTime()) return "End date cannot be before the start date.";
+    }
     return "";
+  }
+
+  function generateMessage(input) {
+    var start = parseDate(input.startDate);
+    var end = input.endDate ? parseDate(input.endDate) : null;
+    var hasRange = end && end.getTime() > start.getTime();
+    var showYear = start.getUTCFullYear() !== new Date().getFullYear()
+      || (hasRange && end.getUTCFullYear() !== start.getUTCFullYear());
+    var startLabel = formatDate(start, showYear);
+    var endLabel = hasRange ? formatDate(end, showYear) : "";
+    var dayCount = hasRange ? Math.round((end.getTime() - start.getTime()) / DAY_MS) + 1 : 1;
+    var reasonPart = input.reason ? " — " + input.reason : "";
+
+    if (input.mode === "wfh") {
+      var leaveSpan = hasRange
+        ? startLabel + " – " + endLabel + " (" + dayCount + " " + (dayCount === 1 ? "day" : "days") + ")"
+        : startLabel;
+      var iAm = input.leaveType ? "I am on " + input.leaveType + " leave" : "I am";
+      return {
+        title: "WFH / Leave message",
+        text: iAm + " and will be taking leave for " + leaveSpan + reasonPart + "."
+      };
+    }
+
+    var oooSpan = hasRange ? "between " + startLabel + " and " + endLabel : "on " + startLabel;
+    return {
+      title: "Out-of-Office reply",
+      text: "Thanks for reaching out, I am on " + input.leaveType + " leave " + oooSpan + ", and will respond upon my return."
+    };
+  }
+
+  function setText(node, value) {
+    if (node && node.textContent !== value) node.textContent = value;
   }
 
   function render() {
     var input = readInputs();
     var error = validate(input);
     if (error) {
-      formError.textContent = error;
+      setText(formError, error);
       result.hidden = true;
       emptyResult.hidden = false;
       return;
     }
 
-    formError.textContent = "";
-    var messages = generateMessages(input);
-    setText("msgTitle", input.company ? "Your " + (input.endDate ? "Out-of-Office" : "WFH Request") : "");
-    setText("msgBody", messages.oooMessage); // default to OOO, WFH btn will use wfhRequest
-
+    setText(formError, "");
+    var message = generateMessage(input);
+    setText(document.getElementById("msgTitle"), message.title);
+    setText(document.getElementById("msgBody"), message.text);
+    setText(copyBtnLabel, "Copy message");
     emptyResult.hidden = true;
     result.hidden = false;
   }
 
-  function triggerCopy(btn, messageType) {
-    var input = readInputs();
-    var messages = generateMessages(input);
-    var text = messageType === "wfh" ? messages.wfhRequest : messages.oooMessage;
-    var success = copyToClipboard(text);
-    if (success) {
-      // trigger donation toast after a useful action (OOO copy or WFH copy)
-      // the toast is handled in suite.js - we just need to mark that an action happened
-      // the toast will appear after the session or after specific triggers
-      btn.textContent = "Copied!";
-      setTimeout(function() { btn.textContent = buttonOriginalText; }, 2000);
+  async function copyToClipboard(text) {
+    if (!text) return false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (error) {
+      // Fall back to the selection-based copy below.
     }
+    var textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    var copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (error) {
+      copied = false;
+    }
+    document.body.removeChild(textarea);
+    return copied;
   }
 
-  // Remember button text for reset
-  copyWfhBtn._originalText = copyWfhBtn.textContent;
-  copyOooBtn._originalText = copyOooBtn.textContent;
-
-  copyWfhBtn.addEventListener("click", function() {
-    triggerCopy(this, "wfh");
-  });
-
-  copyOooBtn.addEventListener("click", function() {
-    triggerCopy(this, "ooo");
+  var copiedTimer = 0;
+  copyBtn.addEventListener("click", async function () {
+    var input = readInputs();
+    if (validate(input)) {
+      render();
+      return;
+    }
+    var copied = await copyToClipboard(generateMessage(input).text);
+    if (!copied) {
+      setText(formError, "Couldn't copy automatically. Select the message above and copy it manually.");
+      return;
+    }
+    setText(copyBtnLabel, "Copied!");
+    if (window.deskHours && window.deskHours.showDonationToast) {
+      window.deskHours.showDonationToast();
+    }
+    clearTimeout(copiedTimer);
+    copiedTimer = setTimeout(function () { setText(copyBtnLabel, "Copy message"); }, 2000);
   });
 
   form.addEventListener("input", render);
   form.addEventListener("change", render);
+  modeInputs.forEach(function (input) {
+    input.addEventListener("change", render);
+  });
   render();
 })();
