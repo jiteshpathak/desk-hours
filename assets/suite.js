@@ -17,6 +17,7 @@
     var action = dark ? "Switch to light mode" : "Switch to dark mode";
     if (themeButton) {
       themeButton.setAttribute("aria-label", action);
+      themeButton.setAttribute("aria-pressed", String(dark));
       themeButton.title = action;
       var label = document.getElementById("themeToggleText");
       if (label) label.textContent = dark ? "Light mode" : "Dark mode";
@@ -53,14 +54,23 @@
     } catch (error) {
       countVisit = false;
     }
-    try {
-      var response = await fetch(base + "/" + (countVisit ? "hit" : "get") + "/" + namespace + "/" + key, {
-        headers: { Accept: "application/json" }
-      });
-      if (response.status === 404 && !countVisit) {
-        response = await fetch(base + "/hit/" + namespace + "/" + key, {
-          headers: { Accept: "application/json" }
+    async function fetchCounter(action) {
+      var controller = new AbortController();
+      var timer = setTimeout(function () { controller.abort(); }, 6000);
+      try {
+        return await fetch(base + "/" + action + "/" + namespace + "/" + key, {
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+          signal: controller.signal
         });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    try {
+      var response = await fetchCounter(countVisit ? "hit" : "get");
+      if (response.status === 404 && !countVisit) {
+        response = await fetchCounter("hit");
         countVisit = true;
       }
       if (!response.ok) return;
@@ -107,5 +117,4 @@
   window.deskHours = window.deskHours || {};
   window.deskHours.showDonationToast = showDonationToast;
   updateVisitCount();
-})();
 })();
