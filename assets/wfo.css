@@ -208,6 +208,8 @@ input[readonly]::-webkit-outer-spin-button, input[readonly]::-webkit-inner-spin-
 }
 .calendar-actions button:hover, .dialog-actions button:hover { background: var(--paper-2); }
 .calendar-actions .primary { border-color: var(--moss); background: var(--moss); color: #f7f2e6; }
+:root[data-theme="dark"] .actions button,
+:root[data-theme="dark"] .calendar-actions .primary { color: var(--button-ink); }
 .calendar-actions .primary:hover { background: var(--moss-deep); border-color: var(--moss-deep); }
 .calendar-hint { margin: 10px 0 0; color: var(--ink-soft); font-size: 12px; line-line-height: 1.5; min-height: 1.2em; }
 .calendar-hint:empty { min-height: 0; }
