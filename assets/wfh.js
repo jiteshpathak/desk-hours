@@ -72,7 +72,6 @@
       var leaveSpan = hasRange
         ? startLabel + " – " + endLabel + " (" + dayCount + " " + (dayCount === 1 ? "day" : "days") + ")"
         : startLabel;
-      // Use leaveType in the "I am" position; name identifies the sender but is not repeated in the message.
       var iAm = input.leaveType ? "I am on " + input.leaveType + " leave" : "I am";
       return {
         title: "WFH / Leave message",
